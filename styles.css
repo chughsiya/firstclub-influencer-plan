@@ -194,6 +194,7 @@ button { font: inherit; color: inherit; }
 .note p + p { margin-top: var(--s-2); }
 .note--line { background: none !important; padding: var(--s-3) 0 0; border-radius: 0; }
 .note--small { font-size: var(--fs-xs); }
+.byline { text-decoration: underline; text-underline-offset: 0.18em; }
 .note__sources a, .refs a, .maths a { font-weight: 600; color: var(--green); }
 
 /* Reveal on enter (only when JS is running) */
