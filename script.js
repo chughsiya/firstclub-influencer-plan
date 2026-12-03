@@ -28,18 +28,24 @@
   var bar = $('.progress__bar');
   var prevBtn = $('[data-nav="prev"]');
   var nextBtn = $('[data-nav="next"]');
-  var menuBtn = $('.deck-nav__menu');
+  var menuBtn = $('.topbar__menu');
+  var topbar = $('.topbar');
+  var groupLinks = $$('.topbar__links a');
+  // slide index -> top-bar group (the cover belongs to none)
+  var GROUP_OF = [0, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7];
+  function barH() { return topbar ? topbar.getBoundingClientRect().height : 0; }
   var menu = $('#slide-menu');
   var menuLinks = $$('.slide-menu__list a');
 
-  totEl.textContent = pad(total);
+  totEl.textContent = pad(total - 1);   // the cover is unnumbered: 01 / 12 to 12 / 12
 
   var current = -1;
   var navTarget = null;      // index we are scrolling to, so quick key presses stack up
   var navTimer = null;
 
   function computeCurrent() {
-    var line = window.innerHeight * 0.4;
+    var bh = barH();
+    var line = bh + (window.innerHeight - bh) * 0.4;
     var idx = 0;
     for (var i = 0; i < total; i++) {
       if (slides[i].getBoundingClientRect().top <= line) idx = i;
@@ -52,14 +58,19 @@
     var idx = computeCurrent();
     if (idx !== current) {
       current = idx;
-      curEl.textContent = pad(current + 1);
+      curEl.textContent = current === 0 ? '' : pad(current);
+      curEl.parentNode.classList.toggle('is-cover', current === 0);
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
       menuLinks.forEach(function (a, i) {
-        if (i === current) a.setAttribute('aria-current', 'true');
+        if (i === current - 1) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
     }
+    groupLinks.forEach(function (a) {
+      if (+a.dataset.group === GROUP_OF[current]) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
     var max = root.scrollHeight - window.innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
   }
@@ -74,10 +85,10 @@
   window.addEventListener('resize', onScroll);
   var settleMQ = window.matchMedia('screen and (min-width: 901px) and (min-height: 600px)');
   var settleTimer = null;
-  function slideTop(s) { return s.getBoundingClientRect().top + window.scrollY; }
+  function slideTop(s) { return s.getBoundingClientRect().top + window.scrollY - barH(); }
   function settle() {
     if (!settleMQ.matches || navTarget !== null || printState) return;
-    var y = window.scrollY, vh = window.innerHeight, points = [];
+    var y = window.scrollY, vh = window.innerHeight - barH(), points = [];
     for (var i = 0; i < total; i++) {
       var top = slideTop(slides[i]), h = slides[i].offsetHeight;
       // inside a section taller than the screen: let the reader stop anywhere
@@ -113,54 +124,30 @@
   function next() { goTo(base() + 1); }
   function prev() { goTo(base() - 1); }
 
+  var printBtn = $('[data-print]');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
 
-  /* ------------------------------------------------------------------
-     Fit each section to the screen (laptop and desktop). A section a few
-     pixels taller than the window would make the first scroll move inside
-     it instead of to the next section, so shrink it until it fits.
-     Print uses its own zoom (--pz), so this is screen-only.
-     ------------------------------------------------------------------ */
-  var FIT_MIN = 0.75;
-  function fitSlides() {
-    if (printState) return;
-    var vh = window.innerHeight;
-    function shrink(s, inner, z) {
-      inner.style.setProperty('--fit', z);
-      while (s.getBoundingClientRect().height > vh + 0.5 && z > FIT_MIN) {
-        z = Math.max(FIT_MIN, Math.round((z - 0.02) * 100) / 100);
-        inner.style.setProperty('--fit', z);
-      }
-      return z;
-    }
-    slides.forEach(function (s) {
-      var inner = s.querySelector('.slide__inner');
-      if (!inner) return;
-      inner.style.removeProperty('--fit');
-      if (!settleMQ.matches) return;
-      // a slide with tabs is fitted to its tallest tab, so switching tabs keeps the scale
-      var panels = Array.prototype.slice.call(s.querySelectorAll('[role="tabpanel"]'));
-      if (!panels.length) { shrink(s, inner, 1); return; }
-      var was = panels.map(function (p) { return p.hidden; });
-      var z = 1;
-      panels.forEach(function (p) {
-        panels.forEach(function (q) { q.hidden = q !== p; });
-        z = shrink(s, inner, z);
-      });
-      panels.forEach(function (p, i) { p.hidden = was[i]; });
-      inner.style.setProperty('--fit', z);
+  /* Format slides: size the large phone to the room under the heading */
+  function sizePhones() {
+    var vh = window.innerHeight - barH();
+    $$('.fslide').forEach(function (sl) {
+      var ph = $('.fslide__phone .phone', sl);
+      if (!ph) return;
+      if (!settleMQ.matches || window.innerWidth <= 1024) { ph.style.removeProperty('zoom'); return; }
+      ph.style.zoom = 1;
+      var head = $('.slide__head', sl).getBoundingClientRect().height;
+      var cs = getComputedStyle(sl);
+      var room = vh - head - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 24;
+      var z = Math.max(1.2, Math.min(1.7, room / ph.getBoundingClientRect().height));
+      ph.style.zoom = z.toFixed(3);
     });
-    update();
   }
-  var fitTimer = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(fitTimer);
-    fitTimer = setTimeout(fitSlides, 120);
-  });
-  fitSlides();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
-  window.addEventListener('load', fitSlides);
+  sizePhones();
+  window.addEventListener('resize', sizePhones);
+  window.addEventListener('load', sizePhones);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePhones);
 
   /* ------------------------------------------------------------------
      One scroll gesture = one section (laptop and desktop screens).
@@ -179,7 +166,7 @@
   // In a section taller than the screen, scroll inside it first; step only at its edge.
   function roomInside(dir) {
     var r = (slides[current] || slides[0]).getBoundingClientRect();
-    return dir > 0 ? r.bottom > window.innerHeight + 2 : r.top < -2;
+    return dir > 0 ? r.bottom > window.innerHeight + 2 : r.top < barH() - 2;
   }
 
   function freshPush(now, mag, dir) {
@@ -262,7 +249,7 @@
   function openMenu() {
     menu.hidden = false;
     menuBtn.setAttribute('aria-expanded', 'true');
-    var active = menuLinks[current] || menuLinks[0];
+    var active = menuLinks[current - 1] || menuLinks[0];
     active.focus();
   }
   function closeMenu(returnFocus) {
@@ -275,7 +262,7 @@
     if (menu.hidden) openMenu(); else closeMenu(true);
   });
   document.addEventListener('pointerdown', function (e) {
-    if (!menu.hidden && !e.target.closest('.deck-nav')) closeMenu(false);
+    if (!menu.hidden && !e.target.closest('.topbar')) closeMenu(false);
   });
   menu.addEventListener('keydown', function (e) {
     var i = menuLinks.indexOf(document.activeElement);
@@ -328,7 +315,7 @@
       if (DOWN.indexOf(e.key) > -1 && navTarget === null && rect.bottom > vh + 40) return;
       e.preventDefault(); next();
     } else if (e.key === 'ArrowLeft' || UP.indexOf(e.key) > -1 || (e.key === ' ' && e.shiftKey)) {
-      if (UP.indexOf(e.key) > -1 && navTarget === null && rect.top < -40) return;
+      if (UP.indexOf(e.key) > -1 && navTarget === null && rect.top < barH() - 40) return;
       e.preventDefault(); prev();
     } else if (e.key === 'Home') {
       e.preventDefault(); goTo(0);
@@ -416,7 +403,7 @@
      Reel cards: flip on the cover, tilt everywhere (fine pointers only)
      ------------------------------------------------------------------ */
   $$('.reel').forEach(function (reel) {
-    var toggle = $('.reel__toggle', reel);
+    var toggle = $('.reel__play', reel);
     var back = $('.reel__back', reel);
     var frontFace = $('.reel__face--front', reel);
     var backFace = $('.reel__face--back', reel);
