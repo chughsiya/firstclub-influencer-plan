@@ -5,6 +5,7 @@
 
   var root = document.documentElement;
   root.classList.add('js');
+  window.addEventListener('load', function () { setTimeout(function () { root.classList.add('js-ok'); }, 300); });
 
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduce = reduceMQ.matches;
