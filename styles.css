@@ -1593,3 +1593,9 @@ body { padding-top: var(--bar); }
   .sbar__pct { font-size: 0.8rem; }
   .sbar__name { font-size: 0.8rem; }
 }
+@media print {
+  .budget__hint { display: none !important; }
+  .month-total { align-items: end; }
+  .month-total > div { display: flex; flex-direction: column; justify-content: flex-end; }
+  .month-total dt { font-size: 0.72rem; white-space: nowrap; letter-spacing: 0.04em; }
+}
