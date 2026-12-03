@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <title>A street interview: a microphone, a question mark, and an ingredient label under a magnifying glass</title>
+  <rect width="200" height="210" fill="#FBD956"/>
+  <!-- street skyline -->
+  <path d="M0 130h22V96h20v20h16V82h26v48h18v-30h22v30h14V88h24v42h38v80H0z" fill="#F0C21A"/>
+  <rect x="64" y="92" width="5" height="7" fill="#FBD956"/><rect x="73" y="92" width="5" height="7" fill="#FBD956"/>
+  <rect x="64" y="106" width="5" height="7" fill="#FBD956"/><rect x="73" y="106" width="5" height="7" fill="#FBD956"/>
+  <rect x="160" y="98" width="5" height="7" fill="#FBD956"/><rect x="169" y="98" width="5" height="7" fill="#FBD956"/>
+  <rect y="168" width="200" height="42" fill="#FAF2E6"/>
+  <rect y="168" width="200" height="5" fill="#E7D8BF"/>
+  <!-- speech bubble with question mark -->
+  <path d="M24 24h70a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H52l-14 12 2-12h-16a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12z" fill="#FCF7ED"/>
+  <text x="59" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="46" fill="#A24C5A">?</text>
+  <!-- microphone -->
+  <g transform="rotate(-28 64 150)">
+    <rect x="58" y="128" width="12" height="52" rx="5" fill="#1A1A1A"/>
+    <rect x="56" y="126" width="16" height="8" rx="2" fill="#044123"/>
+    <circle cx="64" cy="114" r="15" fill="#1A1A1A"/>
+    <path d="M53 110h22M51 116h26M54 122h20" stroke="#FCF7ED" stroke-width="1.4" opacity=".55"/>
+  </g>
+  <!-- product pack with ingredient label -->
+  <rect x="120" y="94" width="58" height="74" rx="6" fill="#FCF7ED"/>
+  <rect x="120" y="94" width="58" height="16" rx="6" fill="#044123"/>
+  <rect x="120" y="104" width="58" height="6" fill="#044123"/>
+  <path d="M130 122h38M130 130h30M130 138h36M130 146h24M130 154h32" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+  <!-- magnifying glass -->
+  <circle cx="160" cy="132" r="20" fill="#FCF7ED" fill-opacity=".35" stroke="#044123" stroke-width="6"/>
+  <path d="M174 147l16 18" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M148 128h16M148 136h22" stroke="#A24C5A" stroke-width="3" stroke-linecap="round"/>
+</svg>

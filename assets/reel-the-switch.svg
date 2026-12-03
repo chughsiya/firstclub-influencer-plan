@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <title>An old jar with a blurred label swapped for a new jar and a pump bottle</title>
+  <defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+  <rect width="200" height="210" fill="#B4616D"/>
+  <circle cx="100" cy="64" r="70" fill="#BC707B"/>
+  <!-- shelf -->
+  <rect y="164" width="200" height="46" fill="#FAF2E6"/>
+  <rect y="164" width="200" height="5" fill="#E7D8BF"/>
+  <!-- old jar (blurred brand) -->
+  <g opacity=".72">
+    <rect x="22" y="78" width="50" height="10" rx="3" fill="#7E3A45"/>
+    <path d="M20 90h54v66a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z" fill="#FCF7ED" fill-opacity=".28" stroke="#FCF7ED" stroke-width="2" stroke-dasharray="5 4"/>
+    <g filter="url(#blur)">
+      <rect x="26" y="108" width="42" height="30" rx="3" fill="#FCF7ED"/>
+      <path d="M32 116h30M32 124h22M32 131h26" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- swap arrows -->
+  <path d="M84 104c10-12 24-12 34 0" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M114 96l5 8-9 2" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 126c-10 12-24 12-34 0" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M88 134l-5-8 9-2" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- new jar -->
+  <rect x="128" y="76" width="52" height="12" rx="3" fill="#044123"/>
+  <path d="M126 90h56v66a8 8 0 0 1-8 8h-40a8 8 0 0 1-8-8z" fill="#FCF7ED"/>
+  <rect x="132" y="108" width="44" height="32" rx="3" fill="#044123"/>
+  <path d="M154 114c-6 4-8 10-4 16 6-2 9-9 4-16z" fill="#FACC15"/>
+  <path d="M138 134h32" stroke="#FCF7ED" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <!-- pump bottle (bathroom) -->
+  <path d="M100 140h10v-8h10" stroke="#1A1A1A" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <rect x="98" y="140" width="14" height="6" rx="2" fill="#1A1A1A"/>
+  <rect x="92" y="146" width="26" height="20" rx="5" fill="#044123"/>
+  <rect x="96" y="151" width="18" height="9" rx="2" fill="#FCF7ED"/>
+</svg>

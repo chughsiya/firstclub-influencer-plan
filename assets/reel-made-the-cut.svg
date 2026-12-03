@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <title>A crate of produce, a quality checklist with ticks and a cross, and a stopwatch</title>
+  <rect width="200" height="210" fill="#F1E5D1"/>
+  <circle cx="44" cy="52" r="58" fill="#EADCC4"/>
+  <!-- floor / table -->
+  <rect y="164" width="200" height="46" fill="#FCF7ED"/>
+  <rect y="164" width="200" height="5" fill="#E2D2B6"/>
+  <!-- stopwatch -->
+  <rect x="38" y="16" width="14" height="8" rx="2" fill="#1A1A1A"/>
+  <path d="M60 28l6-6" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45" cy="52" r="26" fill="#FACC15" stroke="#1A1A1A" stroke-width="5"/>
+  <path d="M45 52V36" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M45 52l10 7" stroke="#A24C5A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45" cy="52" r="3.5" fill="#1A1A1A"/>
+  <!-- produce on the crate -->
+  <circle cx="34" cy="116" r="12" fill="#A24C5A"/>
+  <circle cx="56" cy="112" r="13" fill="#FACC15"/>
+  <circle cx="80" cy="116" r="12" fill="#A24C5A"/>
+  <path d="M96 112c-2-14 8-22 20-24-2 12-8 20-20 24z" fill="#3F7355"/>
+  <circle cx="104" cy="118" r="10" fill="#FACC15"/>
+  <path d="M34 104c0-5 3-7 6-8M80 104c0-5 3-7 6-8" stroke="#044123" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- crate -->
+  <rect x="16" y="124" width="104" height="42" rx="4" fill="#044123"/>
+  <path d="M16 138h104M16 152h104" stroke="#0E5733" stroke-width="3"/>
+  <rect x="26" y="130" width="22" height="5" rx="2.5" fill="#F1E5D1" opacity=".9"/>
+  <!-- clipboard checklist -->
+  <rect x="132" y="70" width="56" height="94" rx="7" fill="#FCF7ED" stroke="#1A1A1A" stroke-width="2.5"/>
+  <rect x="148" y="64" width="24" height="12" rx="4" fill="#1A1A1A"/>
+  <path d="M141 94l5 5 9-10" stroke="#044123" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 94h18" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  <path d="M141 116l5 5 9-10" stroke="#044123" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 116h14" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  <path d="M142 134l10 10M152 134l-10 10" stroke="#A24C5A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M162 139h16" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+</svg>
