@@ -461,18 +461,9 @@ button { font: inherit; color: inherit; }
 .glance__total { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); max-width: none; font-size: var(--fs-sm); }
 .glance__label { width: 100%; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--maroon); }
 .glance__total b { font-family: var(--font-head); font-size: var(--fs-xl); color: var(--green); font-weight: 600; margin-right: 0.2rem; }
+.glance__other { grid-column: 7 / -1; font-size: var(--fs-sm); max-width: none; }
 .glance__note { grid-column: 7 / -1; font-size: var(--fs-xs); color: var(--ink-soft); }
-.glance__details { grid-column: 1 / -1; }
-.glance__details summary {
-  cursor: pointer; display: inline-flex; align-items: center; gap: var(--s-2); list-style: none;
-  font-size: var(--fs-sm); font-weight: 600; color: var(--green);
-  border: 1.5px solid var(--green); border-radius: var(--r-pill); padding: 0.3rem 0.9rem;
-}
-.glance__details summary::-webkit-details-marker { display: none; }
-.glance__details summary::before { content: "+"; font-weight: 700; width: 0.8em; }
-.glance__details[open] summary::before { content: "−"; }
-.glance__details[open] summary { background: var(--green); color: var(--cream); }
-.glance__details .table-wrap { margin-top: var(--s-3); }
+@media screen and (min-width: 1025px) { .glance__total { grid-row: 1 / span 2; } }
 
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; border-radius: var(--r-card); }
@@ -762,7 +753,7 @@ tr[data-key="b-5"] { --row-accent: var(--green); }
   .slide__head--split > div, .slide__head--split .head-note { grid-column: 1 / -1; }
   .slide__head--split .head-note { margin-top: var(--s-3); }
   .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .glance__total, .glance__note { grid-column: 1 / -1; }
+  .glance__total, .glance__other, .glance__note { grid-column: 1 / -1; }
   .proof { grid-template-columns: 1fr; }
   .cover__reels { grid-column: 1 / -1; }
 }
@@ -852,17 +843,17 @@ tr[data-key="b-5"] { --row-accent: var(--green); }
   /* Per-section fit (largest zoom that fits a 297 × 210 mm page, measured in Chrome) */
   html { font-size: 16px; }
   #cover    { --pz: 0.92; }
-  #context  { --pz: 0.83; }
-  #formats-1 { --pz: 0.85; }
-  #formats-2 { --pz: 0.68; }
+  #context  { --pz: 0.88; }
+  #formats-1 { --pz: 0.88; }
+  #formats-2 { --pz: 0.82; }
   #tracking { --pz: 0.92; }
-  #creators-scoring { --pz: 0.88; }
-  #budget   { --pz: 0.85; }
+  #creators-scoring { --pz: 0.92; }
+  #budget   { --pz: 0.7; }
   #who-makes-what { --pz: 0.63; }
   #weeks    { --pz: 0.92; }
   #viral    { --pz: 0.92; }
   #manage   { --pz: 0.9; }
-  #success  { --pz: 0.92; }
+  #success  { --pz: 0.95; }
 
   /* Reels: show the front and, beneath it, the details */
   .reel, .reel__card { transform: none !important; }
@@ -879,8 +870,6 @@ tr[data-key="b-5"] { --row-accent: var(--green); }
   .tilt { transform: none !important; }
 
   /* Everything expanded */
-  .glance__details summary { display: none; }
-  .glance__details::details-content { content-visibility: visible; display: block; }
   .tabs__list { display: none; }
   .tabs__panel[hidden] { display: block !important; }
   .tabs__panel { padding: 0; background: none; }
@@ -1021,3 +1010,37 @@ tr[data-key="b-5"] { --row-accent: var(--green); }
 .phone, .phone * { -webkit-user-select: none; user-select: none; cursor: default; }
 .phone { -webkit-touch-callout: none; }
 .phone img { -webkit-user-drag: none; pointer-events: none; }
+
+/* ---------- LinkedIn creators: expandable under "LinkedIn is a test" ---------- */
+.li-posts { margin-top: var(--s-2); }
+.li-posts summary {
+  cursor: pointer; display: inline-flex; align-items: center; gap: var(--s-2); list-style: none;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--green);
+  border: 1.5px solid var(--green); border-radius: var(--r-pill); padding: 0.2rem 0.75rem;
+}
+.li-posts summary::-webkit-details-marker { display: none; }
+.li-posts summary::before { content: "+"; font-weight: 700; width: 0.8em; }
+.li-posts[open] summary::before { content: "−"; }
+.li-posts[open] summary { background: var(--green); color: var(--cream); }
+.li-posts > p { font-size: var(--fs-xs); margin-top: var(--s-2); max-width: none; }
+.why__list .li-posts ul { margin-top: 0.15rem; }
+.why__list .li-posts li { font-size: var(--fs-xs); padding: 0.2rem 0 0.2rem 1rem; border-top: 0; }
+.why__list .li-posts li::before { top: 0.6rem; width: 0.35rem; height: 0.35rem; }
+
+/* ---------- 10 Viral: the weekend card now has the whole slide ---------- */
+@media screen and (min-width: 1025px) {
+  #viral .slide__head { grid-column: 1 / -1; grid-row: 1; }
+  .weekend { grid-column: 1 / -1; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 4vw, 4rem); }
+  .weekend__steps { gap: var(--s-6); }
+  .weekend__steps p { font-size: var(--fs-lg); }
+  .weekend__steps h4 { font-size: var(--fs-2xl, 2rem); }
+  .weekend__icon { width: 3.5rem; height: 3.5rem; }
+  .weekend__icon .icon { width: 1.7rem; height: 1.7rem; }
+}
+
+@media print {
+  .li-posts summary { display: block; border: 0; padding: 0; margin-top: 0.3rem; background: none; color: var(--ink); font-size: var(--fs-xs); }
+  .li-posts summary::before, .li-posts[open] summary::before { content: none; }
+  .li-posts[open] summary { background: none; color: var(--ink); }
+  .li-posts::details-content { content-visibility: visible; display: block; }
+}
