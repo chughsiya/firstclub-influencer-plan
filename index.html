@@ -65,14 +65,9 @@
     </ul>
   </nav>
   <div class="topbar__actions">
-    <nav class="deck-nav" aria-label="Slide controls">
-      <button class="deck-nav__btn" type="button" data-nav="prev" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
-      <p class="deck-nav__count" aria-live="polite"><span class="sr-only">Slide </span><span data-current>01</span> <span aria-hidden="true">/</span><span class="sr-only"> of </span> <span data-total>12</span></p>
-      <button class="deck-nav__btn" type="button" data-nav="next" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
-    </nav>
-    <a class="topbar__portfolio" href="https://siyachugh.in" target="_blank" rel="noopener noreferrer">Portfolio<span class="sr-only"> (opens in a new tab)</span></a>
-    <button class="topbar__pdf" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download PDF</button>
-    <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="slide-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">All slides</span></button>
+    <p class="topbar__count" aria-live="polite"><span class="sr-only">Slide </span><span data-current></span><span class="topbar__of"> / <span data-total>12</span></span></p>
+    <a class="topbar__pdf" href="assets/Siya-Chugh-FirstClub-Influencer-Plan.pdf" download="Siya-Chugh-FirstClub-Influencer-Plan.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download PDF</a>
+    <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="slide-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="topbar__menu-label">Slides</span></button>
   </div>
   <div class="slide-menu" id="slide-menu" hidden>
     <p class="slide-menu__title">All slides</p>
@@ -94,6 +89,8 @@
 </header>
 
 
+<p class="key-hint" id="key-hint" role="status" hidden>Use <kbd>←</kbd> <kbd>→</kbd> to move between slides</p>
+
 <main id="deck">
 
 <!-- ============ 01 COVER ============ -->
@@ -106,20 +103,27 @@
     </div>
 
     <ul class="cover__reels reveal" aria-label="The four creator formats. Select a reel to see its details.">
-      <li class="reel reel--1">
+      <li class="reel reel--1" tabindex="0" role="group" aria-label="Cart to Counter reel card. Press Enter to see details.">
         <div class="reel__card">
           <div class="reel__face reel__face--front phone">
             <span class="phone__notch" aria-hidden="true"></span>
             <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 01</span></span>
             <span class="reel__frame">
               <img class="reel__media" src="assets/reel-cart-to-counter.svg" alt="Illustration: a grocery bag of fresh ingredients beside a smoothie and a bowl of overnight oats" width="200" height="210">
-              <button class="reel__play" type="button" aria-expanded="false" aria-controls="reel-1-back" aria-label="Show details for Cart to Counter"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <span class="reel__stage stage--cart" aria-hidden="true">
+                <span class="st st-bag"></span>
+                <span class="st st-bowl"></span>
+                <span class="st st-dot st-d1"></span><span class="st st-dot st-d2"></span><span class="st st-dot st-d3"></span>
+              </span>
             </span>
             <div class="reel__caption">
               <h2 class="reel__name">Cart to Counter</h2>
               <p class="reel__hook">Decide what to eat, order it fresh, and cook it.</p>
             </div>
-            <span class="reel__scrub" aria-hidden="true"></span>
+            <div class="reel__ctrls">
+              <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Cart to Counter preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+              <button class="reel__btn reel__btn--flip" type="button" aria-expanded="false" aria-controls="reel-1-back"><span>See details</span><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg></button>
+            </div>
           </div>
           <div class="reel__face reel__face--back phone" id="reel-1-back" inert>
             <span class="phone__notch" aria-hidden="true"></span>
@@ -130,26 +134,34 @@
               <div><dt>Money spent</dt><dd><b>₹4.75L</b> <span>in creator fees, without boosting</span></dd></div>
             </dl>
             <div class="reel__actions">
-              <a class="reel__link" href="#format-1">Format 1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Back<span class="sr-only"> from Cart to Counter details</span></button>
+              <a class="reel__link" href="#format-1">See format <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Back</span><span class="sr-only"> from Cart to Counter details</span></button>
             </div>
           </div>
         </div>
       </li>
-      <li class="reel reel--2">
+      <li class="reel reel--2" tabindex="0" role="group" aria-label="Safe or Banned? reel card. Press Enter to see details.">
         <div class="reel__card">
           <div class="reel__face reel__face--front phone">
             <span class="phone__notch" aria-hidden="true"></span>
             <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 02</span></span>
             <span class="reel__frame">
               <img class="reel__media" src="assets/reel-safe-or-banned.svg" alt="Illustration: a street microphone, a question mark, and an ingredient label under a magnifying glass" width="200" height="210">
-              <button class="reel__play" type="button" aria-expanded="false" aria-controls="reel-2-back" aria-label="Show details for Safe or Banned?"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <span class="reel__stage stage--quiz" aria-hidden="true">
+                <span class="st st-mic"></span>
+                <span class="st st-q">?</span>
+                <span class="st st-chip st-chip1">On FirstClub’s banned list</span>
+                <span class="st st-chip st-chip2">Allowed</span>
+              </span>
             </span>
             <div class="reel__caption">
               <h2 class="reel__name">Safe or Banned?</h2>
               <p class="reel__hook">A street quiz: is this ingredient on FirstClub’s banned list?</p>
             </div>
-            <span class="reel__scrub" aria-hidden="true"></span>
+            <div class="reel__ctrls">
+              <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Safe or Banned? preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+              <button class="reel__btn reel__btn--flip" type="button" aria-expanded="false" aria-controls="reel-2-back"><span>See details</span><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg></button>
+            </div>
           </div>
           <div class="reel__face reel__face--back phone" id="reel-2-back" inert>
             <span class="phone__notch" aria-hidden="true"></span>
@@ -160,26 +172,34 @@
               <div><dt>Money spent</dt><dd><b>₹2.19L</b> <span>in creator fees, plus ₹0.31L for prizes, without boosting</span></dd></div>
             </dl>
             <div class="reel__actions">
-              <a class="reel__link" href="#format-2">Format 2 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Back<span class="sr-only"> from Safe or Banned? details</span></button>
+              <a class="reel__link" href="#format-2">See format <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Back</span><span class="sr-only"> from Safe or Banned? details</span></button>
             </div>
           </div>
         </div>
       </li>
-      <li class="reel reel--3">
+      <li class="reel reel--3" tabindex="0" role="group" aria-label="The Switch reel card. Press Enter to see details.">
         <div class="reel__card">
           <div class="reel__face reel__face--front phone">
             <span class="phone__notch" aria-hidden="true"></span>
             <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 03</span></span>
             <span class="reel__frame">
               <img class="reel__media" src="assets/reel-the-switch.svg" alt="Illustration: an old jar with a blurred label swapped for a new jar and a pump bottle" width="200" height="210">
-              <button class="reel__play" type="button" aria-expanded="false" aria-controls="reel-3-back" aria-label="Show details for The Switch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <span class="reel__stage stage--switch" aria-hidden="true">
+                <span class="st st-jar st-old"></span>
+                <span class="st st-jar st-new"></span>
+                <span class="st st-day st-day1">Day 1</span>
+                <span class="st st-day st-day7">Day 7</span>
+              </span>
             </span>
             <div class="reel__caption">
               <h2 class="reel__name">The Switch</h2>
               <p class="reel__hook">Use a FirstClub product for a week and show day 1 and day 7: a kitchen staple, a bathroom product, or beauty samples.</p>
             </div>
-            <span class="reel__scrub" aria-hidden="true"></span>
+            <div class="reel__ctrls">
+              <button class="reel__btn reel__btn--play" type="button" aria-label="Play the The Switch preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+              <button class="reel__btn reel__btn--flip" type="button" aria-expanded="false" aria-controls="reel-3-back"><span>See details</span><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg></button>
+            </div>
           </div>
           <div class="reel__face reel__face--back phone" id="reel-3-back" inert>
             <span class="phone__notch" aria-hidden="true"></span>
@@ -190,26 +210,32 @@
               <div><dt>Money spent</dt><dd><b>₹3.70L</b> <span>in creator fees, without boosting</span></dd></div>
             </dl>
             <div class="reel__actions">
-              <a class="reel__link" href="#format-3">Format 3 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Back<span class="sr-only"> from The Switch details</span></button>
+              <a class="reel__link" href="#format-3">See format <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Back</span><span class="sr-only"> from The Switch details</span></button>
             </div>
           </div>
         </div>
       </li>
-      <li class="reel reel--4">
+      <li class="reel reel--4" tabindex="0" role="group" aria-label="Made the Cut reel card. Press Enter to see details.">
         <div class="reel__card">
           <div class="reel__face reel__face--front phone">
             <span class="phone__notch" aria-hidden="true"></span>
             <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 04</span></span>
             <span class="reel__frame">
               <img class="reel__media" src="assets/reel-made-the-cut.svg" alt="Illustration: a crate of produce, a quality checklist with ticks and a cross, and a stopwatch" width="200" height="210">
-              <button class="reel__play" type="button" aria-expanded="false" aria-controls="reel-4-back" aria-label="Show details for Made the Cut"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <span class="reel__stage stage--cut" aria-hidden="true">
+                <span class="st st-timer"><span data-timer>0:03</span></span>
+                <span class="st st-steps"><span class="st-step s1">arrival</span><span class="st-step s2">check</span><span class="st-step s3">pack</span><span class="st-step s4">dispatch</span></span>
+              </span>
             </span>
             <div class="reel__caption">
               <h2 class="reel__name">Made the Cut</h2>
               <p class="reel__hook">A fast, timed reel from inside a clubhouse: what gets in, and what doesn’t.</p>
             </div>
-            <span class="reel__scrub" aria-hidden="true"></span>
+            <div class="reel__ctrls">
+              <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Made the Cut preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+              <button class="reel__btn reel__btn--flip" type="button" aria-expanded="false" aria-controls="reel-4-back"><span>See details</span><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg></button>
+            </div>
           </div>
           <div class="reel__face reel__face--back phone" id="reel-4-back" inert>
             <span class="phone__notch" aria-hidden="true"></span>
@@ -220,8 +246,8 @@
               <div><dt>Money spent</dt><dd><b>₹0.75L</b> <span>in creator fees, without boosting</span></dd></div>
             </dl>
             <div class="reel__actions">
-              <a class="reel__link" href="#format-4">Format 4 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Back<span class="sr-only"> from Made the Cut details</span></button>
+              <a class="reel__link" href="#format-4">See format <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="reel__back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Back</span><span class="sr-only"> from Made the Cut details</span></button>
             </div>
           </div>
         </div>
@@ -255,27 +281,27 @@
         </li>
         <li class="fact">
           <p class="fact__big">Over 200</p>
-          <p class="fact__text">ingredients banned in packaged food, and 100+ in beauty</p>
+          <p class="fact__text">ingredients banned in packaged food</p>
           <a class="src" href="https://theprint.in/ani-press-releases/firstclub-reimagines-beauty-the-way-it-reimagined-grocery-bans-100-ingredients-in-new-beauty-personal-care-category/3092125/" target="_blank" rel="noopener noreferrer">FirstClub press release, Nov 2026<span class="sr-only"> (opens in a new tab)</span></a>
         </li>
         <li class="fact">
           <p class="fact__big">About 50%</p>
-          <p class="fact__text">of daily app installs come from other cities. Live in Bengaluru and Hyderabad.</p>
+          <p class="fact__text">of daily installs from other cities</p>
           <a class="src" href="https://lapaasvoice.com/firstclub-crosses-3-5-million-orders-enters-beauty-and-personal-care-segment" target="_blank" rel="noopener noreferrer">Lapaas Voice, Nov 2026<span class="sr-only"> (opens in a new tab)</span></a>
         </li>
         <li class="fact">
           <p class="fact__big">Over 60%</p>
-          <p class="fact__text">of customers are women or women-led households</p>
+          <p class="fact__text">of customers: women or women-led households</p>
           <a class="src" href="https://techcrunch.com/2026/06/03/firstclub-doubles-valuation-to-255m-in-nine-months-on-quality-first-grocery-bet/" target="_blank" rel="noopener noreferrer">TechCrunch, June 2026<span class="sr-only"> (opens in a new tab)</span></a>
         </li>
         <li class="fact">
           <p class="fact__big">About ₹1,200</p>
-          <p class="fact__text">average order, more than four times a month</p>
+          <p class="fact__text">average order</p>
           <a class="src" href="https://techcrunch.com/2026/06/03/firstclub-doubles-valuation-to-255m-in-nine-months-on-quality-first-grocery-bet/" target="_blank" rel="noopener noreferrer">TechCrunch, June 2026<span class="sr-only"> (opens in a new tab)</span></a>
         </li>
         <li class="fact">
           <p class="fact__big">80+ brands</p>
-          <p class="fact__text">in Beauty &amp; Personal Care, launched November 2026, priced ₹300 to ₹3,500, with a Samples Selector. It has 700+ products.</p>
+          <p class="fact__text">in Beauty &amp; Personal Care</p>
           <span class="src-row">
             <a class="src" href="https://theprint.in/ani-press-releases/firstclub-reimagines-beauty-the-way-it-reimagined-grocery-bans-100-ingredients-in-new-beauty-personal-care-category/3092125/" target="_blank" rel="noopener noreferrer">FirstClub press release, Nov 2026<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="src" href="https://lapaasvoice.com/firstclub-crosses-3-5-million-orders-enters-beauty-and-personal-care-segment" target="_blank" rel="noopener noreferrer">Lapaas Voice, Nov 2026<span class="sr-only"> (opens in a new tab)</span></a>
@@ -290,29 +316,49 @@
         <li>
           <p class="so-list__fact">FirstClub’s selling point is what it leaves out.</p>
           <svg class="icon so-list__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-          <p class="so-list__so">So every format puts proof on screen (a label, a banned-list answer, a quality check), not a script.</p>
+          <p class="so-list__so">So every format puts proof on screen, not a script.</p>
         </li>
         <li>
           <p class="so-list__fact">It delivers in two cities only.</p>
           <svg class="icon so-list__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-          <p class="so-list__so">So I choose creators by how much of their audience lives in Bengaluru and Hyderabad, not by follower count.</p>
+          <p class="so-list__so">So I choose creators by audience in Bengaluru and Hyderabad.</p>
         </li>
         <li>
           <p class="so-list__fact">Customers order more than four times a month.</p>
           <svg class="icon so-list__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-          <p class="so-list__so">So a creator is judged on buyers who come back, not on views or first orders alone.</p>
+          <p class="so-list__so">So a creator is judged on buyers who come back.</p>
         </li>
         <li>
-          <p class="so-list__fact">FirstClub already makes taste tests, a clubhouse film and in-app recipes.</p>
+          <p class="so-list__fact">FirstClub already makes taste tests, a film and recipes.</p>
           <svg class="icon so-list__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-          <p class="so-list__so">So these formats extend that work with creators instead of starting from zero.</p>
+          <p class="so-list__so">So formats extend that work with creators.</p>
         </li>
       </ol>
     </div>
 
-    <aside class="note context__note reveal" aria-label="Assumptions">
-      <p><strong>Assumptions.</strong> The plan month is January 2027, and the ₹20 lakh covers creator fees, usage rights, products, edits and boosting but excludes GST. Creator fees are my estimates by follower tier, not quotes, and outcome numbers are planning estimates.</p>
-    </aside>
+    <aside class="note context__note reveal" aria-label="Assumptions"><p><strong>Assumptions.</strong> The plan month is January 2027, the ₹20 lakh excludes GST, and creator fees are my estimates, not quotes.</p></aside>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <h3 class="label">What I’m working from, in full</h3>
+          <ul class="more__list">
+            <li>A curated range of about 4,000 products (TechCrunch, June 2026). Over 200 ingredients banned in packaged food and 100+ in beauty (FirstClub press release, Nov 2026).</li>
+            <li>Live in Bengaluru and Hyderabad. About 50% of daily app installs come from other cities (Lapaas Voice, Nov 2026).</li>
+            <li>Over 60% of customers are women or women-led households. Orders average about ₹1,200, more than four times a month (TechCrunch, June 2026).</li>
+            <li>Beauty &amp; Personal Care launched in November 2026 with 80+ brands, priced ₹300 to ₹3,500, and a Samples Selector (FirstClub press release, Nov 2026). It has 700+ products (Lapaas Voice, Nov 2026).</li>
+          </ul>
+          <h3 class="label">What each fact changes in my plan, in full</h3>
+          <ul class="more__list">
+            <li>FirstClub’s selling point is what it leaves out. So every format puts proof on screen (a label, a banned-list answer, a quality check), not a script.</li>
+            <li>It delivers in two cities only. So I choose creators by how much of their audience lives in Bengaluru and Hyderabad, not by follower count.</li>
+            <li>Customers order more than four times a month. So a creator is judged on buyers who come back, not on views or first orders alone.</li>
+            <li>FirstClub already makes taste tests, a clubhouse film and in-app recipes. So these formats extend that work with creators instead of starting from zero.</li>
+          </ul>
+          <p class="more__note"><strong>Assumptions.</strong> The plan month is January 2027. The ₹20 lakh covers creator fees, usage rights, products, edits and boosting. It excludes GST, and other ad media spend sits in the performance budget. Creator fees are my estimates by follower tier, not quotes. Outcome numbers are planning estimates, to be replaced with FirstClub’s own baselines.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -334,8 +380,6 @@
             <span class="viz__pill viz__pill--on">a 15-minute dinner</span>
             <svg class="icon viz__bag"><use href="#i-bag"/></svg>
           </div>
-          <span class="reel__play"><svg class="icon"><use href="#i-play"/></svg></span>
-          <span class="reel__scrub"></span>
         </div>
     </div>
     <div class="fslide__body reveal">
@@ -347,14 +391,23 @@
       </dl>
       <dl class="rows">
         <div><dt>How</dt><dd>Pick a dish, order only those ingredients, cook when the bag arrives: a smoothie, overnight oats, a 15-minute dinner.</dd></div>
-        <div><dt>Who</dt><dd>Working professionals, fitness creators and home cooks.</dd></div>
         <div><dt>Why it lasts</dt><dd>About five new dishes a week, from different creators. Recipes get saved, and followers ask for the next.</dd></div>
-        <div><dt>FirstClub</dt><dd>Ingredients are listed in the caption. The app link goes in the creator’s Story and bio, and on the ad version as an Order now button.</dd></div>
       </dl>
-    <p class="refs reveal">References, two premium grocers abroad that already do versions of this:
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <dl class="rows rows--more">
+            <div><dt>Who</dt><dd>Working professionals, fitness creators and home cooks.</dd></div>
+            <div><dt>FirstClub</dt><dd>Ingredients are listed in the caption. The app link goes in the creator’s Story and bio, and on the ad version as an Order now button.</dd></div>
+          </dl>
+          <p class="refs">References, two premium grocers abroad that already do versions of this:
       <a href="https://creatoriq.com/blog/earned-podcast-ep-90-thrive-market-amina-pasha-nick-green-procter-and-gamble" target="_blank" rel="noopener noreferrer">Thrive Market’s explainers and recipe series<span class="sr-only"> (opens in a new tab)</span></a>, and
       <a href="https://marketing-examined.beehiiv.com/p/erewhon-influencer-playbook" target="_blank" rel="noopener noreferrer">Erewhon’s creator smoothies and hauls<span class="sr-only"> (opens in a new tab)</span></a>.
     </p>
+        </div>
+      </details>
+    </div>
     </div>
   </div>
 </section>
@@ -377,8 +430,6 @@
             <span class="viz__pill">Allowed</span>
             <span class="viz__timer"><svg class="icon"><use href="#i-clock"/></svg>20 seconds</span>
           </div>
-          <span class="reel__play"><svg class="icon"><use href="#i-play"/></svg></span>
-          <span class="reel__scrub"></span>
         </div>
     </div>
     <div class="fslide__body reveal">
@@ -390,20 +441,29 @@
       </dl>
       <dl class="rows">
         <div><dt>How</dt><dd>A host stops people with one ingredient name. They guess, then the host reveals the answer in 20 seconds.</dd></div>
-        <div><dt>Who</dt><dd>One presenter-style host gives each answer in one line, from a card checked by FirstClub’s quality team.</dd></div>
         <div><dt>Why it lasts</dt><dd>The banned list has hundreds of ingredients, so there is always a new one to ask about. People like testing themselves, and they tag friends to try.</dd></div>
-        <div><dt>FirstClub</dt><dd>The answer is “on FirstClub’s banned list” or “allowed”. Never “harmful”, and no brand is named.</dd></div>
       </dl>
     <article class="weekend reveal" aria-labelledby="weekend-title">
       <p class="weekend__kicker">The viral moment</p>
       <h3 class="weekend__title" id="weekend-title">The Safe or Banned? weekend</h3>
-      <p class="weekend__when">One January weekend, when pantry resets are everywhere.</p>
       <ol class="weekend__steps">
         <li><span class="weekend__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span><h4>Create</h4><p>The host runs the quiz on busy streets in both cities.</p></li>
         <li><span class="weekend__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span><h4>Participate</h4><p>Eight local creators repeat it in offices and apartments.</p></li>
         <li><span class="weekend__icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"/></svg></span><h4>Amplify</h4><p>The best clips run as ads, with signed releases. Five winners get a month of groceries.</p></li>
       </ol>
     </article>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <dl class="rows rows--more">
+            <div><dt>Who</dt><dd>One presenter-style host gives each answer in one line, from a card checked by FirstClub’s quality team.</dd></div>
+            <div><dt>FirstClub</dt><dd>The answer is “on FirstClub’s banned list” or “allowed”. Never “harmful”, and no brand is named.</dd></div>
+          </dl>
+          <p class="more__note"><strong>The viral weekend:</strong> One January weekend, when pantry resets are everywhere.</p>
+        </div>
+      </details>
+    </div>
     </div>
   </div>
 </section>
@@ -417,17 +477,14 @@
       <p class="format__hook reveal">Use a FirstClub product for a week and show day 1 and day 7: a kitchen staple, a bathroom product, or beauty samples.</p>
     </header>
     <div class="fslide__phone reveal">
-      <div class="phone phone--lg tilt" role="img" aria-label="Illustration of The Switch reel: old and new labels side by side on day 1, and what changed by day 7">
+      <div class="phone phone--lg tilt" role="group" aria-label="The Switch reel: drag the handle to compare day 1 with day 7">
           <span class="phone__notch"></span>
           <span class="reel__tag">Reel · 03</span>
-          <div class="viz viz--switch">
-            <span class="viz__label viz__label--old"><i>Old</i><b></b><b></b><b></b></span>
-            <svg class="icon viz__swap"><use href="#i-swap"/></svg>
-            <span class="viz__label viz__label--new"><i>New</i><b></b><b></b><b></b></span>
-            <span class="viz__days"><span>Day 1</span><span>Day 7</span></span>
+          <div class="viz viz--switch ba" style="--pos: 50">
+            <div class="ba__layer ba__new" aria-hidden="true"><span class="ba__tag">Day 7</span><span class="viz__label viz__label--new"><i>New</i><b></b><b></b><b></b></span></div>
+            <div class="ba__layer ba__old" aria-hidden="true"><span class="ba__tag">Day 1</span><span class="viz__label viz__label--old"><i>Old</i><b></b><b></b><b></b></span></div>
+            <div class="ba__handle" role="slider" tabindex="0" aria-label="Compare Day 1 and Day 7" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half Day 1, half Day 7"><span class="ba__knob" aria-hidden="true">‹ ›</span><span class="ba__drag">Drag</span></div>
           </div>
-          <span class="reel__play"><svg class="icon"><use href="#i-play"/></svg></span>
-          <span class="reel__scrub"></span>
         </div>
     </div>
     <div class="fslide__body reveal">
@@ -439,10 +496,19 @@
       </dl>
       <dl class="rows">
         <div><dt>How</dt><dd>Day 1: old and new labels side by side, old brand blurred. Day 7: what they noticed. For beauty samples, day 1 is choosing them in the Samples Selector and day 7 is which ones they would buy full size.</dd></div>
-        <div><dt>Who</dt><dd>Working professionals, couples and parents for the kitchen; skincare creators for the bathroom and for beauty samples. 15K to 80K.</dd></div>
         <div><dt>Why it lasts</dt><dd>A new pair every week. Followers nominate the next swap.</dd></div>
-        <div><dt>FirstClub</dt><dd>It is the product being tried, in normal use. No health claims.</dd></div>
       </dl>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <dl class="rows rows--more">
+            <div><dt>Who</dt><dd>Working professionals, couples and parents for the kitchen; skincare creators for the bathroom and for beauty samples. 15K to 80K.</dd></div>
+            <div><dt>FirstClub</dt><dd>It is the product being tried, in normal use. No health claims.</dd></div>
+          </dl>
+        </div>
+      </details>
+    </div>
     </div>
   </div>
 </section>
@@ -463,8 +529,6 @@
             <span class="viz__timer"><svg class="icon"><use href="#i-clock"/></svg>60 to 90 seconds</span>
             <ol class="viz__steps"><li>arrival</li><li>check</li><li>pack</li><li>dispatch</li></ol>
           </div>
-          <span class="reel__play"><svg class="icon"><use href="#i-play"/></svg></span>
-          <span class="reel__scrub"></span>
         </div>
     </div>
     <div class="fslide__body reveal">
@@ -476,9 +540,7 @@
       </dl>
       <dl class="rows">
         <div><dt>How</dt><dd>One order, timer on screen: arrival, check, pack, dispatch. Meet the person at each step.</dd></div>
-        <div><dt>Who</dt><dd>Explainer and food-science creators, plus Bengaluru and Hyderabad city pages.</dd></div>
         <div><dt>Why it lasts</dt><dd>Access people rarely get. Every new clubhouse, city and category is an episode.</dd></div>
-        <div><dt>FirstClub</dt><dd>The clubhouse and team are the set. Rejected stock is shown only if FirstClub confirms the process.</dd></div>
       </dl>
     <div class="glance reveal">
       <p class="glance__total"><span class="glance__label">All four formats</span>
@@ -487,7 +549,19 @@
         <span><b class="num" data-count>₹11.39L</b> in creator fees, plus ₹0.31L prizes</span>
       </p>
       <p class="glance__other">The other 22 creators make supporting content: beauty expert videos (3), videos made only for ads (9) and LinkedIn posts (10).</p>
-      <p class="glance__note">Creator fees only, without boosting (₹1.4L for boosting sits in Test and scale), usage rights, editing or the ₹0.31L of quiz prizes. Fees are my estimates, not quotes.</p>
+      <p class="glance__note">Creator fees only, without boosting. Fees are my estimates, not quotes.</p>
+    </div>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <dl class="rows rows--more">
+            <div><dt>Who</dt><dd>Explainer and food-science creators, plus Bengaluru and Hyderabad city pages.</dd></div>
+            <div><dt>FirstClub</dt><dd>The clubhouse and team are the set. Rejected stock is shown only if FirstClub confirms the process.</dd></div>
+          </dl>
+          <p class="more__note">Creator fees only, without boosting (₹1.4L for boosting sits in Test and scale), usage rights, editing or the ₹0.31L of quiz prizes. Fees are my estimates, not quotes.</p>
+        </div>
+      </details>
     </div>
     </div>
   </div>
@@ -537,17 +611,31 @@
     <div class="vanity reveal">
       <div class="table-wrap" role="region" aria-label="Nice to see versus need to know" tabindex="0">
         <table class="table table--vanity">
-          <caption class="sr-only">Nice to see (vanity) versus need to know (business impact), and why</caption>
-          <thead><tr><th scope="col">Nice to see <span class="th-soft">(vanity)</span></th><th scope="col" class="vanity__arrow-col"><span class="sr-only">instead</span></th><th scope="col">Need to know <span class="th-soft">(business impact)</span></th><th scope="col">Why</th></tr></thead>
+          <caption class="sr-only">Nice to see (vanity) versus need to know (business impact)</caption>
+          <thead><tr><th scope="col">Nice to see <span class="th-soft">(vanity)</span></th><th scope="col">Need to know <span class="th-soft">(business impact)</span></th></tr></thead>
           <tbody>
-            <tr><td class="vanity__old">Follower count</td><td class="vanity__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></td><th scope="row">Reach in Bengaluru and Hyderabad</th><td>About half of installs come from cities FirstClub can’t serve yet</td></tr>
-            <tr><td class="vanity__old">Likes</td><td class="vanity__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></td><th scope="row">Saves, shares, “do you deliver in…?” comments</th><td>They signal a plan to buy, not a scroll</td></tr>
-            <tr><td class="vanity__old">Total views</td><td class="vanity__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></td><th scope="row">Installs and first orders by code</th><td>A view is attention; an order is revenue</td></tr>
-            <tr><td class="vanity__old">Engagement rate</td><td class="vanity__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></td><th scope="row">CAC and 30-day repeat</th><td>The return is a household that orders every week</td></tr>
+            <tr><td class="vanity__old">Follower count</td><th scope="row">Reach in Bengaluru and Hyderabad</th></tr>
+            <tr><td class="vanity__old">Likes</td><th scope="row">Saves, shares, “do you deliver in…?” comments</th></tr>
+            <tr><td class="vanity__old">Total views</td><th scope="row">Installs and first orders by code</th></tr>
+            <tr><td class="vanity__old">Engagement rate</td><th scope="row">CAC and 30-day repeat</th></tr>
           </tbody>
         </table>
       </div>
-      <p class="note note--line"><strong>Attribution:</strong> creator codes and tracked links, a “How did you hear about us?” question after the first order, and matched pin codes with no creator activity as the control group.</p>
+    </div>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <h3 class="label">Why each one matters</h3>
+          <ul class="more__list">
+            <li><strong>Follower count</strong> → Reach in Bengaluru and Hyderabad: About half of installs come from cities FirstClub can’t serve yet</li>
+            <li><strong>Likes</strong> → Saves, shares, “do you deliver in…?” comments: They signal a plan to buy, not a scroll</li>
+            <li><strong>Total views</strong> → Installs and first orders by code: A view is attention; an order is revenue</li>
+            <li><strong>Engagement rate</strong> → CAC and 30-day repeat: The return is a household that orders every week</li>
+          </ul>
+          <p class="more__note"><strong>Attribution:</strong> creator codes and tracked links, a “How did you hear about us?” question after the first order, and matched pin codes with no creator activity as the control group.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -583,10 +671,21 @@
         </tbody>
       </table>
       <p class="score__cut"><b>70+</b> A score of 70 or more gets shortlisted.</p>
-      <div class="note note--small">
-        <p>Worked example for cost per in-city view (fee ÷ average views × share of audience in the two cities): ₹25,000 ÷ (60,000 views × 72% in-city) = ₹0.58. Saves and shares, counted on their last 10 reels, plus real questions in comments: 20 or more per 1,000 views gets full marks, 10 to 19 gets 12, under 10 gets 5 (my thresholds).</p>
-        <p>If under 35% of a creator’s audience lives in the two cities, most of their viewers can’t order, so I don’t pay them to post. I only use them to make videos that run as ads targeted at the two cities.</p>
-      </div>
+      <details class="demo" id="score-demo">
+        <summary><span class="demo__label">Score a creator</span><span class="demo__sub">demo</span></summary>
+        <div class="demo__body">
+          <p class="demo__note">A demo with made-up inputs. Move the sliders to see a total out of 100.</p>
+          <ul class="demo__rows">
+            <li><label for="sc-r1">Bengaluru + Hyderabad audience</label><input id="sc-r1" type="range" min="0" max="25" value="15" data-max="25"><output for="sc-r1">15 / 25</output></li>
+            <li><label for="sc-r2">Saves and shares per 1,000 views</label><input id="sc-r2" type="range" min="0" max="20" value="12" data-max="20"><output for="sc-r2">12 / 20</output></li>
+            <li><label for="sc-r3">Fit with the objective’s audience</label><input id="sc-r3" type="range" min="0" max="15" value="9" data-max="15"><output for="sc-r3">9 / 15</output></li>
+            <li><label for="sc-r4">Credibility in their topic</label><input id="sc-r4" type="range" min="0" max="15" value="9" data-max="15"><output for="sc-r4">9 / 15</output></li>
+            <li><label for="sc-r5">Cost per in-city view</label><input id="sc-r5" type="range" min="0" max="15" value="9" data-max="15"><output for="sc-r5">9 / 15</output></li>
+            <li><label for="sc-r6">Safe for the brand</label><input id="sc-r6" type="range" min="0" max="10" value="6" data-max="10"><output for="sc-r6">6 / 10</output></li>
+          </ul>
+          <p class="demo__total" aria-live="polite"><span class="demo__score"><b data-demo-total>60</b> / 100</span><span class="demo__tag" data-demo-tag hidden>Shortlisted</span></p>
+        </div>
+      </details>
     </div>
 
     <div class="judge reveal">
@@ -606,10 +705,27 @@
         </table>
       </div>
       <ul class="calls">
-        <li class="call call--scale"><span class="tag tag--scale">Scale</span><p>The creator brought customers at ₹750 or less each, and half of them ordered again. Book that creator for three months.</p></li>
-        <li class="call call--continue"><span class="tag tag--continue">Continue</span><p>The creator’s customers cost ₹750 to ₹1,500 each, or their video works well as an ad. Give them one more post.</p></li>
-        <li class="call call--drop"><span class="tag tag--drop">Drop</span><p>After two posts, the creator’s customers cost more than ₹1,500 each, and the video works poorly as an ad. Stop working with them.</p></li>
+        <li class="call call--scale"><span class="tag tag--scale">Scale</span><p>Customers at ₹750 or less each, and half ordered again.</p></li>
+        <li class="call call--continue"><span class="tag tag--continue">Continue</span><p>Customers cost ₹750 to ₹1,500 each, or the video works well as an ad.</p></li>
+        <li class="call call--drop"><span class="tag tag--drop">Drop</span><p>After two posts, customers cost more than ₹1,500 each, and the video works poorly as an ad.</p></li>
       </ul>
+    </div>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <ul class="more__list">
+            <li><strong>Scale:</strong> The creator brought customers at ₹750 or less each, and half of them ordered again. Book that creator for three months.</li>
+            <li><strong>Continue:</strong> The creator’s customers cost ₹750 to ₹1,500 each, or their video works well as an ad. Give them one more post.</li>
+            <li><strong>Drop:</strong> After two posts, the creator’s customers cost more than ₹1,500 each, and the video works poorly as an ad. Stop working with them.</li>
+          </ul>
+      <div class="more__note">
+        <p>Worked example for cost per in-city view (fee ÷ average views × share of audience in the two cities): ₹25,000 ÷ (60,000 views × 72% in-city) = ₹0.58. Saves and shares, counted on their last 10 reels, plus real questions in comments: 20 or more per 1,000 views gets full marks, 10 to 19 gets 12, under 10 gets 5 (my thresholds).</p>
+        <p>If under 35% of a creator’s audience lives in the two cities, most of their viewers can’t order, so I don’t pay them to post. I only use them to make videos that run as ads targeted at the two cities.</p>
+      </div>
+
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -638,21 +754,34 @@
       <div class="table-wrap" role="region" aria-label="Budget by objective" tabindex="0">
         <table class="table" data-linked>
           <caption class="sr-only">Where the ₹20 lakh goes, by objective</caption>
-          <thead><tr><th scope="col">Objective</th><th scope="col" class="r">Budget</th><th scope="col" class="r">Share</th><th scope="col">What it buys</th><th scope="col">Posted as</th></tr></thead>
+          <thead><tr><th scope="col">Objective</th><th scope="col" class="r">Budget</th><th scope="col" class="r">Share</th><th scope="col">Posted as</th></tr></thead>
           <tbody>
-            <tr data-key="b-1"><th scope="row"><span class="swatch sbar-sw--1" aria-hidden="true"></span>1. New customer acquisition</th><td class="r">₹7.0L</td><td class="r">35%</td><td>21 creators with Bengaluru and Hyderabad audiences, each on a tracked code</td><td>Instagram Reels and Stories; YouTube long videos and Shorts</td></tr>
-            <tr data-key="b-2"><th scope="row"><span class="swatch sbar-sw--2" aria-hidden="true"></span>2. Beauty &amp; Personal Care launch</th><td class="r">₹5.5L</td><td class="r">27.5%</td><td>13 creators: dermatologists first, then skincare and haircare</td><td>Instagram Reels; YouTube Shorts</td></tr>
-            <tr data-key="b-3"><th scope="row"><span class="swatch sbar-sw--3" aria-hidden="true"></span>3. Content for paid marketing</th><td class="r">₹3.0L</td><td class="r">15%</td><td>24 ad-ready videos, with usage rights and three hooks each</td><td>Meta and YouTube ads (not posted by creators)</td></tr>
-            <tr data-key="b-4"><th scope="row"><span class="swatch sbar-sw--4" aria-hidden="true"></span>4. Viral and trend-led</th><td class="r">₹2.5L</td><td class="r">12.5%</td><td>The Safe or Banned? weekend: 1 host (6 street videos) and 8 local creators (1 video each)</td><td>Instagram Reels</td></tr>
-            <tr data-key="b-5"><th scope="row"><span class="swatch sbar-sw--5" aria-hidden="true"></span>Test and scale</th><td class="r">₹2.0L</td><td class="r">10%</td><td>LinkedIn test, 10 creators (₹0.6L): 2 micro experts at ₹15K, 8 nano at ₹3K to ₹4K. Boosting and rebooking (₹1.4L)</td><td>LinkedIn posts</td></tr>
+            <tr data-key="b-1"><th scope="row"><span class="swatch sbar-sw--1" aria-hidden="true"></span>1. New customer acquisition</th><td class="r">₹7.0L</td><td class="r">35%</td><td>Instagram Reels and Stories; YouTube long videos and Shorts</td></tr>
+            <tr data-key="b-2"><th scope="row"><span class="swatch sbar-sw--2" aria-hidden="true"></span>2. Beauty &amp; Personal Care launch</th><td class="r">₹5.5L</td><td class="r">27.5%</td><td>Instagram Reels; YouTube Shorts</td></tr>
+            <tr data-key="b-3"><th scope="row"><span class="swatch sbar-sw--3" aria-hidden="true"></span>3. Content for paid marketing</th><td class="r">₹3.0L</td><td class="r">15%</td><td>Meta and YouTube ads (not posted by creators)</td></tr>
+            <tr data-key="b-4"><th scope="row"><span class="swatch sbar-sw--4" aria-hidden="true"></span>4. Viral and trend-led</th><td class="r">₹2.5L</td><td class="r">12.5%</td><td>Instagram Reels</td></tr>
+            <tr data-key="b-5"><th scope="row"><span class="swatch sbar-sw--5" aria-hidden="true"></span>Test and scale</th><td class="r">₹2.0L</td><td class="r">10%</td><td>LinkedIn posts</td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">Total</th><td class="r">₹20.0L</td><td class="r">100%</td><td>62 creators in total: 53 post on their own accounts, and 9 only make videos for ads</td><td></td></tr></tfoot>
+          <tfoot><tr><th scope="row">Total</th><td class="r">₹20.0L</td><td class="r">100%</td><td></td></tr></tfoot>
         </table>
       </div>
     </div>
 
-    <aside class="why reveal" aria-labelledby="why-title">
-      <h3 class="label" id="why-title">Why this split</h3>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <h3 class="label">What each line buys</h3>
+          <ul class="more__list">
+            <li><strong>1. New customer acquisition</strong>: 21 creators with Bengaluru and Hyderabad audiences, each on a tracked code</li>
+            <li><strong>2. Beauty &amp; Personal Care launch</strong>: 13 creators: dermatologists first, then skincare and haircare</li>
+            <li><strong>3. Content for paid marketing</strong>: 24 ad-ready videos, with usage rights and three hooks each</li>
+            <li><strong>4. Viral and trend-led</strong>: The Safe or Banned? weekend: 1 host (6 street videos) and 8 local creators (1 video each)</li>
+            <li><strong>Test and scale</strong>: LinkedIn test, 10 creators (₹0.6L): 2 micro experts at ₹15K, 8 nano at ₹3K to ₹4K. Boosting and rebooking (₹1.4L)</li>
+            <li><strong>Total</strong>: 62 creators in total: 53 post on their own accounts, and 9 only make videos for ads</li>
+          </ul>
+          <aside class="why why--in" aria-labelledby="why-title">
+      <h3 class="label">Why this split</h3>
       <ul class="why__list">
         <li>Acquisition gets the most because it can be traced to orders.</li>
         <li>Beauty is next because a new category needs expert proof and trial.</li>
@@ -678,6 +807,9 @@
         </li>
       </ul>
     </aside>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -702,34 +834,34 @@
         <div class="table-wrap" role="region" aria-label="Creators by objective" tabindex="0">
           <table class="table table--dense table--grouped">
             <caption class="sr-only">Who makes what: 62 creators, 90 videos. Fees and video counts are estimates, not quotes.</caption>
-            <thead><tr><th scope="col">Objective</th><th scope="col">Who</th><th scope="col" class="r">Creators</th><th scope="col" class="r">Videos</th><th scope="col">Goes live on</th><th scope="col" class="r">Budget</th><th scope="col" class="r">Per video</th><th scope="col">Why</th></tr></thead>
+            <thead><tr><th scope="col">Objective</th><th scope="col">Who</th><th scope="col" class="r">Creators</th><th scope="col" class="r">Videos</th><th scope="col">Goes live on</th><th scope="col" class="r">Budget</th></tr></thead>
             <tbody class="grp grp--1">
-              <tr><th scope="rowgroup" rowspan="4" class="grp__name">1. Acquisition</th><td>Anchor food creator, 300–500K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and Stories</td><td class="r">₹1.5L</td><td class="r">₹75,000</td><td>Reach and a recipe face</td></tr>
-              <tr><td>Mid-tier, one per city, 100–350K</td><td class="r">2</td><td class="r">2</td><td>YouTube long video and Shorts; Instagram Reel</td><td class="r">₹1.5L</td><td class="r">₹75,000</td><td>One films Made the Cut</td></tr>
-              <tr><td>Micro home cooks, 20–80K</td><td class="r">12</td><td class="r">24</td><td>Instagram Reels; some YouTube long videos cut into Shorts</td><td class="r">₹3.0L</td><td class="r">₹12,500</td><td>Best cost per order</td></tr>
-              <tr><td>Nano, local creators</td><td class="r">6</td><td class="r">6</td><td>Instagram Reels and Stories</td><td class="r">₹1.0L</td><td class="r">₹14,000</td><td>Real kitchens in the two cities</td></tr>
+              <tr><th scope="rowgroup" rowspan="4" class="grp__name">1. Acquisition</th><td>Anchor food creator, 300–500K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and Stories</td><td class="r">₹1.5L</td></tr>
+              <tr><td>Mid-tier, one per city, 100–350K</td><td class="r">2</td><td class="r">2</td><td>YouTube long video and Shorts; Instagram Reel</td><td class="r">₹1.5L</td></tr>
+              <tr><td>Micro home cooks, 20–80K</td><td class="r">12</td><td class="r">24</td><td>Instagram Reels; some YouTube long videos cut into Shorts</td><td class="r">₹3.0L</td></tr>
+              <tr><td>Nano, local creators</td><td class="r">6</td><td class="r">6</td><td>Instagram Reels and Stories</td><td class="r">₹1.0L</td></tr>
             </tbody>
             <tbody class="grp grp--2">
-              <tr><th scope="rowgroup" rowspan="3" class="grp__name">2. Beauty launch</th><td>Dermatologists, 15–150K</td><td class="r">2</td><td class="r">4</td><td>Instagram Reels</td><td class="r">₹1.8L</td><td class="r">₹45,000</td><td>Expert proof</td></tr>
-              <tr><td>Mid-tier skincare creator, 200–400K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and YouTube Shorts</td><td class="r">₹1.2L</td><td class="r">₹60,000</td><td>Launch reach</td></tr>
-              <tr><td>Micro skin and hair creators, 15–60K</td><td class="r">10</td><td class="r">20</td><td>Instagram Reels and Stories</td><td class="r">₹2.2L</td><td class="r">₹11,000</td><td>Trial through samples</td></tr>
+              <tr><th scope="rowgroup" rowspan="3" class="grp__name">2. Beauty launch</th><td>Dermatologists, 15–150K</td><td class="r">2</td><td class="r">4</td><td>Instagram Reels</td><td class="r">₹1.8L</td></tr>
+              <tr><td>Mid-tier skincare creator, 200–400K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and YouTube Shorts</td><td class="r">₹1.2L</td></tr>
+              <tr><td>Micro skin and hair creators, 15–60K</td><td class="r">10</td><td class="r">20</td><td>Instagram Reels and Stories</td><td class="r">₹2.2L</td></tr>
             </tbody>
             <tbody class="grp grp--3">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">3. Ad content</th><td>UGC creators, no posting</td><td class="r">7</td><td class="r">14</td><td>Meta and YouTube ads only</td><td class="r">₹0.7L</td><td class="r">₹5,000</td><td>Faces and hooks for ads</td></tr>
-              <tr><td>Expert testimonials for ads</td><td class="r">2</td><td class="r">2</td><td>Meta and YouTube ads only</td><td class="r">₹0.5L</td><td class="r">₹25,000</td><td>Trust in paid ads</td></tr>
+              <tr><th scope="rowgroup" rowspan="2" class="grp__name">3. Ad content</th><td>UGC creators, no posting</td><td class="r">7</td><td class="r">14</td><td>Meta and YouTube ads only</td><td class="r">₹0.7L</td></tr>
+              <tr><td>Expert testimonials for ads</td><td class="r">2</td><td class="r">2</td><td>Meta and YouTube ads only</td><td class="r">₹0.5L</td></tr>
             </tbody>
             <tbody class="grp grp--4">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">4. Viral</th><td>Quiz host, 50–200K, with ad rights</td><td class="r">1</td><td class="r">6</td><td>Instagram Reels, then ads</td><td class="r">₹1.55L</td><td class="r">₹26,000</td><td>One regular face</td></tr>
-              <tr><td>Local creators, quiz copies</td><td class="r">8</td><td class="r">8</td><td>Instagram Reels</td><td class="r">₹0.64L</td><td class="r">₹8,000</td><td>Many local copies</td></tr>
+              <tr><th scope="rowgroup" rowspan="2" class="grp__name">4. Viral</th><td>Quiz host, 50–200K, with ad rights</td><td class="r">1</td><td class="r">6</td><td>Instagram Reels, then ads</td><td class="r">₹1.55L</td></tr>
+              <tr><td>Local creators, quiz copies</td><td class="r">8</td><td class="r">8</td><td>Instagram Reels</td><td class="r">₹0.64L</td></tr>
             </tbody>
             <tbody class="grp grp--5">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">5. LinkedIn test</th><td>Skincare experts, 10–30K</td><td class="r">2</td><td class="r">2 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td><td class="r">₹15,000</td><td>Reach working professionals</td></tr>
-              <tr><td>Working professionals, under 10K</td><td class="r">8</td><td class="r">8 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td><td class="r">₹3,600</td><td>Low-cost channel test</td></tr>
+              <tr><th scope="rowgroup" rowspan="2" class="grp__name">5. LinkedIn test</th><td>Skincare experts, 10–30K</td><td class="r">2</td><td class="r">2 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
+              <tr><td>Working professionals, under 10K</td><td class="r">8</td><td class="r">8 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
             </tbody>
             <tbody class="grp grp--other">
-              <tr><th scope="row" class="grp__name">Other costs</th><td>Rights, edits, kits, prizes, boosting</td><td class="r"></td><td class="r"></td><td></td><td class="r">₹3.81L</td><td class="r"></td><td></td></tr>
+              <tr><th scope="row" class="grp__name">Other costs</th><td>Rights, edits, kits, prizes, boosting</td><td class="r"></td><td class="r"></td><td></td><td class="r">₹3.81L</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total</th><td></td><td class="r">62</td><td class="r">90</td><td></td><td class="r">₹20.0L</td><td class="r"></td><td>Plus 10 LinkedIn posts</td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total</th><td></td><td class="r">62</td><td class="r">90</td><td></td><td class="r">₹20.0L</td></tr></tfoot>
           </table>
         </div>
       </div>
@@ -750,6 +882,36 @@
         </ul>
       </div>
     </div>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <div class="table-wrap" role="region" aria-label="Per-video fee and reason, by creator group" tabindex="0">
+            <table class="table table--dense">
+              <caption class="sr-only">Fee per video and why, for each creator group. Fees are estimates, not quotes.</caption>
+              <thead><tr><th scope="col">Objective</th><th scope="col">Who</th><th scope="col" class="r">Per video</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1. Acquisition</th><td>Anchor food creator, 300–500K</td><td class="r">₹75,000</td><td>Reach and a recipe face</td></tr>
+                <tr><th scope="row"></th><td>Mid-tier, one per city, 100–350K</td><td class="r">₹75,000</td><td>One films Made the Cut</td></tr>
+                <tr><th scope="row"></th><td>Micro home cooks, 20–80K</td><td class="r">₹12,500</td><td>Best cost per order</td></tr>
+                <tr><th scope="row"></th><td>Nano, local creators</td><td class="r">₹14,000</td><td>Real kitchens in the two cities</td></tr>
+                <tr><th scope="row">2. Beauty launch</th><td>Dermatologists, 15–150K</td><td class="r">₹45,000</td><td>Expert proof</td></tr>
+                <tr><th scope="row"></th><td>Mid-tier skincare creator, 200–400K</td><td class="r">₹60,000</td><td>Launch reach</td></tr>
+                <tr><th scope="row"></th><td>Micro skin and hair creators, 15–60K</td><td class="r">₹11,000</td><td>Trial through samples</td></tr>
+                <tr><th scope="row">3. Ad content</th><td>UGC creators, no posting</td><td class="r">₹5,000</td><td>Faces and hooks for ads</td></tr>
+                <tr><th scope="row"></th><td>Expert testimonials for ads</td><td class="r">₹25,000</td><td>Trust in paid ads</td></tr>
+                <tr><th scope="row">4. Viral</th><td>Quiz host, 50–200K, with ad rights</td><td class="r">₹26,000</td><td>One regular face</td></tr>
+                <tr><th scope="row"></th><td>Local creators, quiz copies</td><td class="r">₹8,000</td><td>Many local copies</td></tr>
+                <tr><th scope="row">5. LinkedIn test</th><td>Skincare experts, 10–30K</td><td class="r">₹15,000</td><td>Reach working professionals</td></tr>
+                <tr><th scope="row"></th><td>Working professionals, under 10K</td><td class="r">₹3,600</td><td>Low-cost channel test</td></tr>
+                <tr><th scope="row">Other costs</th><td>Rights, edits, kits, prizes, boosting</td><td class="r"></td><td></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td></td><td></td><td>Plus 10 LinkedIn posts</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -761,7 +923,6 @@
         <p class="eyebrow"><span class="eyebrow__num">10</span>Part 3 · Timeline</p>
         <h2 class="reveal" id="weeks-title">The month, week by week</h2>
       </div>
-      <p class="head-note reveal"><strong>Every Monday:</strong> read codes, CAC and saves from the week before, then move the next week’s slots toward what worked. Boosting is decided within a week of each post, while it is still fresh, so it runs across weeks 2 to 4.</p>
     </header>
 
     <p class="sr-only" id="weeks-hint">Select a week to focus on it.</p>
@@ -774,7 +935,6 @@
         </button>
         <div class="week__body">
           <p class="week__live"><b>Live:</b> 2 dermatologist explainers, 6 nano recipe reels, the first 4 LinkedIn posts</p>
-          <p class="week__bts"><b>Behind the scenes:</b> score and sign creators, send briefs and products, start UGC shoots.</p>
           <dl class="mini">
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
             <div style="--v:0"><dt><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">0</span></dd></div>
@@ -826,7 +986,6 @@
         </button>
         <div class="week__body">
           <p class="week__live"><b>Live:</b> the Made the Cut reel, 5 recipes, 4 more local quiz versions.</p>
-          <p class="week__bts"><b>Behind the scenes:</b> rebook creators who cleared the Scale bar, month report, next month’s roster</p>
           <dl class="mini">
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
             <div style="--v:2"><dt><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">2</span></dd></div>
@@ -847,6 +1006,18 @@
       <div><dt>Ads switched on</dt><dd class="num" data-count>24</dd></div>
       <div><dt>Total posts</dt><dd class="num" data-count>84</dd></div>
     </dl>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <ul class="more__list">
+            <li><strong>Week 1 · Set up and seed:</strong> <b>Behind the scenes:</b> score and sign creators, send briefs and products, start UGC shoots.</li>
+            <li><strong>Week 4 · Scale and learn:</strong> <b>Behind the scenes:</b> rebook creators who cleared the Scale bar, month report, next month’s roster</li>
+          </ul>
+          <p class="more__note"><strong>Every Monday:</strong> read codes, CAC and saves from the week before, then move the next week’s slots toward what worked. Boosting is decided within a week of each post, while it is still fresh, so it runs across weeks 2 to 4.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -863,8 +1034,8 @@
         <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
         <h3 class="pillar__name">Brief</h3>
         <ul>
-          <li>One page: one proof point, the format rules, a reference video.</li>
-          <li>No rival brand names, no health claims, no scripts read aloud.</li>
+          <li>One page: proof point, format rules, reference video.</li>
+          <li>No rival brands, no health claims, no read-aloud scripts.</li>
           <li>Paid-partnership label on every post.</li>
         </ul>
       </li>
@@ -872,9 +1043,8 @@
         <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>
         <h3 class="pillar__name">Manage</h3>
         <ul>
-          <li>One tracker for all 62 creators: status, code, link, payment.</li>
-          <li>Nano creators are local people in the two cities who already post grocery hauls or recipes. Prioritize existing customers that FirstClub can identify.</li>
-          <li>Kannada and Telugu creators alongside English ones.</li>
+          <li>One tracker for all 62 creators.</li>
+          <li>Nano creators are local people in the two cities.</li>
           <li>Half paid upfront, the rest on the live link.</li>
         </ul>
       </li>
@@ -882,7 +1052,7 @@
         <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"/></svg></span>
         <h3 class="pillar__name">Amplify</h3>
         <ul>
-          <li>Boost new-launch posts within a week of going live.</li>
+          <li>Boost new-launch posts within a week.</li>
           <li>FirstClub reposts two or three creator posts a week.</li>
           <li>A signed release before any street clip runs as an ad.</li>
         </ul>
@@ -901,12 +1071,40 @@
         <div><dt>local food bloggers</dt><dd class="num" data-count>60+</dd></div>
       </dl>
     </aside>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <h3 class="label">Brief</h3>
+          <ul class="more__list">
+          <li>One page: one proof point, the format rules, a reference video.</li>
+          <li>No rival brand names, no health claims, no scripts read aloud.</li>
+          <li>Paid-partnership label on every post.</li>
+        </ul>
+          <h3 class="label">Manage</h3>
+          <ul class="more__list">
+          <li>One tracker for all 62 creators: status, code, link, payment.</li>
+          <li>Nano creators are local people in the two cities who already post grocery hauls or recipes. Prioritize existing customers that FirstClub can identify.</li>
+          <li>Kannada and Telugu creators alongside English ones.</li>
+          <li>Half paid upfront, the rest on the live link.</li>
+        </ul>
+          <h3 class="label">Amplify</h3>
+          <ul class="more__list">
+          <li>Boost new-launch posts within a week of going live.</li>
+          <li>FirstClub reposts two or three creator posts a week.</li>
+          <li>A signed release before any street clip runs as an ad.</li>
+        </ul>
+
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
 <!-- ============ 12 SUCCESS ============ -->
 <section class="slide" id="success" aria-labelledby="success-title" tabindex="-1">
   <div class="slide__inner grid">
+    <span class="stamp" aria-hidden="true"><span>Made the cut</span></span>
     <header class="slide__head">
       <p class="eyebrow"><span class="eyebrow__num">12</span>Part 3 · Outcomes</p>
       <h2 class="reveal" id="success-title">What success looks like</h2>
@@ -918,47 +1116,55 @@
         <p class="tile__obj">1. Acquisition</p>
         <p class="tile__big"><span class="num" data-count>480</span> to <span class="num" data-count>950</span></p>
         <p class="tile__unit">first orders</p>
-        <p class="tile__est">From about 13 lakh views</p>
         <p class="tile__means"><span>Success means</span>First orders at a CAC of ₹750 or less, with half ordering again in 30 days</p>
       </li>
       <li class="tile">
         <p class="tile__obj">2. Beauty launch</p>
         <p class="tile__big"><span class="num" data-count>600</span></p>
         <p class="tile__unit">beauty trials</p>
-        <p class="tile__est">From about 9 lakh views, with a quarter buying full size within 30 days</p>
         <p class="tile__means"><span>Success means</span>Trial, then a full-size purchase</p>
       </li>
       <li class="tile">
         <p class="tile__obj">3. Ad content</p>
         <p class="tile__big"><span class="num" data-count>24</span></p>
         <p class="tile__unit">videos</p>
-        <p class="tile__est">At about ₹12,500 each, with five or more beating the current click-through rate</p>
         <p class="tile__means"><span>Success means</span>Creator ads that beat the current best ad</p>
       </li>
       <li class="tile">
         <p class="tile__obj">4. Viral</p>
         <p class="tile__big"><span class="num" data-count>100+</span></p>
         <p class="tile__unit">unpaid entries</p>
-        <p class="tile__est">With a share rate of 1.5% or more, and branded search up in week 3</p>
         <p class="tile__means"><span>Success means</span>People post their own quiz videos and guesses, not only watch</p>
       </li>
       <li class="tile">
         <p class="tile__obj">Test and scale</p>
         <p class="tile__big"><span class="tile__about">About</span> <span class="num" data-count>170</span></p>
         <p class="tile__unit">more first orders</p>
-        <p class="tile__est">Plus a clear answer on LinkedIn</p>
         <p class="tile__means"><span>Success means</span>Top creators keep a similar cost per customer when rebooked</p>
       </li>
     </ol>
 
-    <aside class="note maths reveal" aria-label="How the acquisition estimate is built">
-      <p><strong>How the acquisition estimate is built:</strong> 13.3 lakh views × 45% in-city × 0.4% install × 40% first order ≈ 950 orders, a CAC of about ₹730. At half that install rate it is about 480 orders at about ₹1,460. <strong>These rates are my assumptions, not benchmarks.</strong> Once I have FirstClub’s real install and first-order rates, I’d replace my assumptions with them.</p>
-      <p>Fee tiers start from public 2026 rate cards (<a href="https://www.grynow.in/blog/influencer-marketing-cost-in-india.html" target="_blank" rel="noopener noreferrer">Grynow<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://upgrowth.in/influencer-marketing-pricing-india-2026/" target="_blank" rel="noopener noreferrer">upGrowth<span class="sr-only"> (opens in a new tab)</span></a>) and are adjusted from my own bookings.</p>
-    </aside>
+    <p class="assume reveal"><strong>These rates are my assumptions, not benchmarks.</strong></p>
 
     <footer class="sign-off reveal">
       <p>Influencer Marketing · <a class="byline" href="https://www.linkedin.com/in/siya-chugh-056a25211/" target="_blank" rel="noopener noreferrer">Siya Chugh<span class="sr-only"> (LinkedIn, opens in a new tab)</span></a> · December 2026</p>
     </footer>
+    <div class="more reveal">
+      <details class="more__d">
+        <summary><span class="more__label">Details</span></summary>
+        <div class="more__body">
+          <ul class="more__list">
+            <li><strong>1. Acquisition:</strong> From about 13 lakh views</li>
+            <li><strong>2. Beauty launch:</strong> From about 9 lakh views, with a quarter buying full size within 30 days</li>
+            <li><strong>3. Ad content:</strong> At about ₹12,500 each, with five or more beating the current click-through rate</li>
+            <li><strong>4. Viral:</strong> With a share rate of 1.5% or more, and branded search up in week 3</li>
+            <li><strong>Test and scale:</strong> Plus a clear answer on LinkedIn</li>
+          </ul>
+          <p class="more__note"><strong>How the acquisition estimate is built:</strong> 13.3 lakh views × 45% in-city × 0.4% install × 40% first order ≈ 950 orders, a CAC of about ₹730. At half that install rate it is about 480 orders at about ₹1,460. <strong>These rates are my assumptions, not benchmarks.</strong> Once I have FirstClub’s real install and first-order rates, I’d replace my assumptions with them.</p>
+          <p class="more__note">Fee tiers start from public 2026 rate cards (<a href="https://www.grynow.in/blog/influencer-marketing-cost-in-india.html" target="_blank" rel="noopener noreferrer">Grynow<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://upgrowth.in/influencer-marketing-pricing-india-2026/" target="_blank" rel="noopener noreferrer">upGrowth<span class="sr-only"> (opens in a new tab)</span></a>) and are adjusted from my own bookings.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 

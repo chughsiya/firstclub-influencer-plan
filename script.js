@@ -19,219 +19,65 @@
   var pad = function (n) { return String(n).padStart(2, '0'); };
 
   /* ------------------------------------------------------------------
-     Slides, counter, progress
+     Slides, counter, active link. Native scrolling only: nothing here
+     moves the page except an explicit key press or link click.
      ------------------------------------------------------------------ */
   var slides = $$('.slide');
   var total = slides.length;
   var curEl = $('[data-current]');
   var totEl = $('[data-total]');
+  var countEl = $('.topbar__count');
   var bar = $('.progress__bar');
-  var prevBtn = $('[data-nav="prev"]');
-  var nextBtn = $('[data-nav="next"]');
   var menuBtn = $('.topbar__menu');
+  var menu = $('#slide-menu');
+  var menuLinks = $$('.slide-menu__list a');
   var topbar = $('.topbar');
   var groupLinks = $$('.topbar__links a');
   // slide index -> top-bar group (the cover belongs to none)
   var GROUP_OF = [0, 1, 2, 2, 2, 2, 3, 3, 4, 5, 6, 6, 7];
   function barH() { return topbar ? topbar.getBoundingClientRect().height : 0; }
-  var menu = $('#slide-menu');
-  var menuLinks = $$('.slide-menu__list a');
 
   totEl.textContent = pad(total - 1);   // the cover is unnumbered: 01 / 12 to 12 / 12
 
   var current = -1;
-  var navTarget = null;      // index we are scrolling to, so quick key presses stack up
-  var navTimer = null;
-
-  function computeCurrent() {
-    var bh = barH();
-    var line = bh + (window.innerHeight - bh) * 0.4;
-    var idx = 0;
-    for (var i = 0; i < total; i++) {
-      if (slides[i].getBoundingClientRect().top <= line) idx = i;
-    }
-    if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) idx = total - 1;
-    return idx;
-  }
-
-  function update() {
-    var idx = computeCurrent();
-    if (idx !== current) {
-      current = idx;
-      curEl.textContent = current === 0 ? '' : pad(current);
-      curEl.parentNode.classList.toggle('is-cover', current === 0);
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === total - 1;
-      menuLinks.forEach(function (a, i) {
-        if (i === current - 1) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    }
-    groupLinks.forEach(function (a) {
-      if (+a.dataset.group === GROUP_OF[current]) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
+  function setCurrent(idx) {
+    if (idx === current) return;
+    current = idx;
+    curEl.textContent = idx === 0 ? '' : pad(idx);
+    countEl.classList.toggle('is-cover', idx === 0);
+    menuLinks.forEach(function (a, i) {
+      if (i === idx - 1) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-    var max = root.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    groupLinks.forEach(function (a) {
+      if (+a.dataset.group === GROUP_OF[idx]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    bar.style.transform = 'scaleX(' + (idx / (total - 1)) + ')';
   }
+  if ('IntersectionObserver' in window) {
+    // the slide crossing a thin line 40% down the window is the current one
+    var currentIO = new IntersectionObserver(function (entries) {
+      var hit = entries.filter(function (en) { return en.isIntersecting; }).pop();
+      if (hit) setCurrent(slides.indexOf(hit.target));
+    }, { rootMargin: '-40% 0px -59% 0px', threshold: 0 });
+    slides.forEach(function (s) { currentIO.observe(s); });
+  }
+  setCurrent(0);
 
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () { ticking = false; update(); });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  var settleMQ = window.matchMedia('screen and (min-width: 901px) and (min-height: 600px)');
-  var settleTimer = null;
-  function slideTop(s) { return s.getBoundingClientRect().top + window.scrollY - barH(); }
-  function settle() {
-    if (!settleMQ.matches || navTarget !== null || printState) return;
-    var y = window.scrollY, vh = window.innerHeight - barH(), points = [];
-    for (var i = 0; i < total; i++) {
-      var top = slideTop(slides[i]), h = slides[i].offsetHeight;
-      // inside a section taller than the screen: let the reader stop anywhere
-      if (h > vh + 2 && y > top + 2 && y < top + h - vh - 2) return;
-      points.push(top);
-      if (h > vh + 2) points.push(top + h - vh);
-    }
-    var best = points[0];
-    points.forEach(function (p) { if (Math.abs(p - y) < Math.abs(best - y)) best = p; });
-    if (Math.abs(best - y) > 2) window.scrollTo({ top: best, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  if ('onscrollend' in window) {
-    window.addEventListener('scrollend', function () { navTarget = null; settle(); });
-  } else {
-    window.addEventListener('scroll', function () {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(function () { navTarget = null; settle(); }, 160);
-    }, { passive: true });
-  }
-
-  function goTo(i, opts) {
-    opts = opts || {};
+  var lastTarget = 0, lastNav = 0;
+  function goTo(i) {
     i = Math.max(0, Math.min(total - 1, i));
     var s = slides[i];
-    navTarget = i;
-    clearTimeout(navTimer);
-    navTimer = setTimeout(function () { navTarget = null; }, 1500);
+    lastTarget = i; lastNav = Date.now();
     s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (opts.focus !== false) s.focus({ preventScroll: true });
+    s.focus({ preventScroll: true });
     if (history.replaceState) history.replaceState(null, '', '#' + s.id);
   }
-  function base() { return navTarget !== null ? navTarget : current; }
+  // a second key press during the glide steps from where the glide is heading
+  function base() { return Date.now() - lastNav < 700 ? lastTarget : Math.max(current, 0); }
   function next() { goTo(base() + 1); }
   function prev() { goTo(base() - 1); }
 
-  var printBtn = $('[data-print]');
-  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
-  prevBtn.addEventListener('click', prev);
-  nextBtn.addEventListener('click', next);
-
-  /* Format slides: size the large phone to the room under the heading */
-  function sizePhones() {
-    var vh = window.innerHeight - barH();
-    $$('.fslide').forEach(function (sl) {
-      var ph = $('.fslide__phone .phone', sl);
-      if (!ph) return;
-      if (!settleMQ.matches || window.innerWidth <= 1024) { ph.style.removeProperty('zoom'); return; }
-      ph.style.zoom = 1;
-      var head = $('.slide__head', sl).getBoundingClientRect().height;
-      var cs = getComputedStyle(sl);
-      var room = vh - head - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 24;
-      var z = Math.max(1.2, Math.min(1.7, room / ph.getBoundingClientRect().height));
-      ph.style.zoom = z.toFixed(3);
-    });
-  }
-  sizePhones();
-  window.addEventListener('resize', sizePhones);
-  window.addEventListener('load', sizePhones);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePhones);
-
-  /* ------------------------------------------------------------------
-     One scroll gesture = one section (laptop and desktop screens).
-     A trackpad flick keeps sending wheel events (momentum) for a second
-     or more, slowly fading; the whole run counts as one gesture. A new
-     gesture is recognised by a quiet gap (a mouse wheel's next notch),
-     by a fresh push that makes the fading deltas grow again, or by a
-     change of direction.
-     ------------------------------------------------------------------ */
-  var WHEEL_QUIET = 180;      // ms without wheel events = gesture over
-  var WHEEL_MIN = 24;         // px of intent before we move
-  var WHEEL_GUARD = 450;      // ms after a step before a fresh push can step again
-  var wheelLocked = false, wheelAcc = 0, lastWheel = 0, lastStep = 0;
-  var wheelDir = 0, tailMin = 0, prevMag = 0, rises = 0, falls = 0, faded = false;
-
-  // In a section taller than the screen, scroll inside it first; step only at its edge.
-  function roomInside(dir) {
-    var r = (slides[current] || slides[0]).getBoundingClientRect();
-    return dir > 0 ? r.bottom > window.innerHeight + 2 : r.top < barH() - 2;
-  }
-
-  function freshPush(now, mag, dir) {
-    if (now - lastStep < WHEEL_GUARD) return false;
-    if (dir !== wheelDir && mag >= 8) return true;                 // momentum never reverses
-    // trackpad: a momentum tail had been fading steadily, and now grows again
-    return faded && rises >= 2 && mag >= 10 && mag >= tailMin * 2;
-  }
-
-  window.addEventListener('wheel', function (e) {
-    if (!settleMQ.matches || e.ctrlKey || printState) return;      // pinch-zoom, small screens
-    if (!menu.hidden && menu.contains(e.target)) return;
-    var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-    var dy = e.deltaY * unit, dx = e.deltaX * unit;
-    if (Math.abs(dx) > Math.abs(dy) || dy === 0) return;           // sideways: tables scroll
-    var now = performance.now(), gap = now - lastWheel;
-    var mag = Math.abs(dy), dir = dy > 0 ? 1 : -1;
-    lastWheel = now;
-
-    if (gap > WHEEL_QUIET) { wheelLocked = false; wheelAcc = 0; }
-    if (wheelLocked) {
-      if (mag > prevMag + 1) { rises++; falls = 0; } else { falls++; rises = 0; }
-      if (falls >= 6) faded = true;                                // a steady, smooth fade = momentum
-      if (!faded) tailMin = mag; else tailMin = Math.min(tailMin, mag);
-      if (freshPush(now, mag, dir)) { wheelLocked = false; wheelAcc = 0; }
-    }
-    prevMag = mag;
-
-    if (!wheelLocked && navTarget === null && roomInside(dir)) return; // native scroll inside a tall section
-    e.preventDefault();
-    if (wheelLocked) return;
-    if (wheelAcc && (wheelAcc > 0) !== (dir > 0)) wheelAcc = 0;
-    wheelAcc += dy;
-    if (Math.abs(wheelAcc) < WHEEL_MIN) return;
-    wheelLocked = true;
-    wheelAcc = 0;
-    wheelDir = dir; tailMin = mag; rises = 0; falls = 0; faded = false;
-    lastStep = now;
-    if (dir > 0) next(); else prev();
-  }, { passive: false });
-
-  /* Touch screens wide enough for the slide layout: one swipe = one section */
-  var touchY = null, touchX = null, touchMoved = false;
-  window.addEventListener('touchstart', function (e) {
-    if (!settleMQ.matches || e.touches.length !== 1) { touchY = null; return; }
-    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; touchMoved = false;
-  }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    if (touchY === null) return;
-    var dy = touchY - e.touches[0].clientY, dx = touchX - e.touches[0].clientX;
-    if (Math.abs(dx) > Math.abs(dy)) return;                       // sideways: tables scroll
-    var dir = dy > 0 ? 1 : -1;
-    if (!touchMoved && roomInside(dir) && navTarget === null) { touchY = null; return; }
-    touchMoved = true;
-    e.preventDefault();
-  }, { passive: false });
-  window.addEventListener('touchend', function (e) {
-    if (touchY === null || !touchMoved) { touchY = null; return; }
-    var dy = touchY - e.changedTouches[0].clientY;
-    touchY = null;
-    if (Math.abs(dy) < 40) return;
-    if (dy > 0) next(); else prev();
-  }, { passive: true });
-
-  /* In-page links to a slide (menu, reel "Format" links) use the same navigation */
+  /* In-page links to a slide (top bar, menu, reel links) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -244,13 +90,12 @@
   });
 
   /* ------------------------------------------------------------------
-     Section menu
+     Slide menu (phones)
      ------------------------------------------------------------------ */
   function openMenu() {
     menu.hidden = false;
     menuBtn.setAttribute('aria-expanded', 'true');
-    var active = menuLinks[current - 1] || menuLinks[0];
-    active.focus();
+    (menuLinks[current - 1] || menuLinks[0]).focus();
   }
   function closeMenu(returnFocus) {
     if (menu.hidden) return;
@@ -268,10 +113,8 @@
     var i = menuLinks.indexOf(document.activeElement);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      var n = (i + (e.key === 'ArrowDown' ? 1 : -1) + menuLinks.length) % menuLinks.length;
-      menuLinks[n].focus();
+      menuLinks[(i + (e.key === 'ArrowDown' ? 1 : -1) + menuLinks.length) % menuLinks.length].focus();
     } else if (e.key === 'Tab') {
-      // keep Tab inside the open menu
       var first = menuLinks[0], last = menuLinks[menuLinks.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -279,50 +122,66 @@
   });
 
   /* ------------------------------------------------------------------
-     Keyboard navigation
+     Keyboard: arrows, Page Up / Page Down, Home, End move one slide.
+     Ignored inside tables, sliders, tabs, expandables and link lists.
      ------------------------------------------------------------------ */
-  var DOWN = ['ArrowDown', 'PageDown', ' '];
-  var UP = ['ArrowUp', 'PageUp'];
-
-  function isTyping(el) {
-    return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  var NEXT_KEYS = ['ArrowDown', 'ArrowRight', 'PageDown'];
+  var PREV_KEYS = ['ArrowUp', 'ArrowLeft', 'PageUp'];
+  function ownsArrows(t) {
+    if (!t || !t.closest) return false;
+    return !!t.closest('input, textarea, select, [contenteditable], [role="slider"], [role="tab"], [role="tablist"], ' +
+      'table, .table-wrap, details, summary, .topbar__links, .slide-menu, .sbar, .weeks');
   }
-  function scrollsSideways(el) {
-    var wrap = el && el.closest && el.closest('.table-wrap');
-    return wrap && wrap.scrollWidth > wrap.clientWidth + 1;
-  }
-
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    var t = e.target;
-
-    if (e.key === 'Escape') {
-      if (!menu.hidden) { e.preventDefault(); closeMenu(true); }
-      return;
-    }
-    if (!menu.hidden && menu.contains(t)) return;
-    if (isTyping(t)) return;
-    if (t.getAttribute && t.getAttribute('role') === 'tab') return;
-    if (e.key === ' ' && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && scrollsSideways(t)) return;
-
-    var slide = slides[current] || slides[0];
-    var rect = slide.getBoundingClientRect();
-    var vh = window.innerHeight;
-
-    if (e.key === 'ArrowRight' || (DOWN.indexOf(e.key) > -1 && !e.shiftKey)) {
-      // On a slide taller than the screen, down keys scroll inside it first
-      if (DOWN.indexOf(e.key) > -1 && navTarget === null && rect.bottom > vh + 40) return;
-      e.preventDefault(); next();
-    } else if (e.key === 'ArrowLeft' || UP.indexOf(e.key) > -1 || (e.key === ' ' && e.shiftKey)) {
-      if (UP.indexOf(e.key) > -1 && navTarget === null && rect.top < barH() - 40) return;
-      e.preventDefault(); prev();
-    } else if (e.key === 'Home') {
-      e.preventDefault(); goTo(0);
-    } else if (e.key === 'End') {
-      e.preventDefault(); goTo(total - 1);
-    }
+    var k = e.key, isNext = NEXT_KEYS.indexOf(k) > -1, isPrev = PREV_KEYS.indexOf(k) > -1;
+    if (!isNext && !isPrev && k !== 'Home' && k !== 'End') return;
+    if (e.shiftKey || printState) return;
+    if (ownsArrows(e.target)) return;
+    if (!menu.hidden) return;
+    e.preventDefault();
+    hideHint();
+    if (isNext) next(); else if (isPrev) prev(); else if (k === 'Home') goTo(0); else goTo(total - 1);
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); closeMenu(true); }
+  });
+
+  /* First visit only: a small "Use ← → to move" hint */
+  var hint = $('#key-hint');
+  var hintSeen = false;
+  try { hintSeen = !!window.localStorage.getItem('fc-hint-seen'); } catch (err) { hintSeen = false; }
+  function hideHint() {
+    if (!hint || hint.hidden) return;
+    hint.classList.add('is-gone');
+    setTimeout(function () { hint.hidden = true; }, reduce ? 0 : 400);
+    try { window.localStorage.setItem('fc-hint-seen', '1'); } catch (err) { /* private mode */ }
+  }
+  if (hint && !hintSeen && finePointer) {
+    setTimeout(function () { hint.hidden = false; }, 1200);
+    window.addEventListener('scroll', hideHint, { passive: true, once: true });
+  }
+
+  /* Format slides: size the large phone to the room under the heading */
+  var roomMQ = window.matchMedia('screen and (min-width: 1025px)');
+  function sizePhones() {
+    var vh = window.innerHeight - barH();
+    $$('.fslide').forEach(function (sl) {
+      var ph = $('.fslide__phone .phone', sl);
+      if (!ph) return;
+      if (!roomMQ.matches) { ph.style.removeProperty('zoom'); return; }
+      ph.style.zoom = 1;
+      var head = $('.slide__head', sl).getBoundingClientRect().height;
+      var cs = getComputedStyle(sl);
+      var room = vh - head - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 24;
+      var z = Math.max(1.2, Math.min(1.7, room / ph.getBoundingClientRect().height));
+      ph.style.zoom = z.toFixed(3);
+    });
+  }
+  sizePhones();
+  window.addEventListener('resize', sizePhones);
+  window.addEventListener('load', sizePhones);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePhones);
 
   /* ------------------------------------------------------------------
      Count-up numbers (once per section). The real value is always in
@@ -400,30 +259,85 @@
   }
 
   /* ------------------------------------------------------------------
-     Reel cards: flip on the cover, tilt everywhere (fine pointers only)
+     Reel cards on the cover: "Play" acts the format out for about three
+     seconds, "See details" turns the card over. Tilt on fine pointers.
      ------------------------------------------------------------------ */
+  var PLAY_MS = 3000;
+  function fmtTimer(ms) { var s = Math.min(3, Math.floor(ms / 1000)); return '0:0' + s; }
+
   $$('.reel').forEach(function (reel) {
-    var toggle = $('.reel__play', reel);
+    var flipBtn = $('.reel__btn--flip', reel);
+    var playBtn = $('.reel__btn--play', reel);
+    var playLabel = $('[data-play-label]', reel);
     var back = $('.reel__back', reel);
     var frontFace = $('.reel__face--front', reel);
     var backFace = $('.reel__face--back', reel);
-    var label = $('.sr-only', toggle);
+    var timerEl = $('[data-timer]', reel);
+    var playTimer = null, tick = null;
+
+    function stopPlay(label) {
+      clearTimeout(playTimer); clearInterval(tick);
+      reel.classList.remove('is-playing', 'is-static');
+      playBtn.removeAttribute('aria-disabled');
+      if (label) playLabel.textContent = label;
+      if (timerEl) timerEl.textContent = '0:03';
+    }
+    function play() {
+      if (reel.classList.contains('is-playing')) return;
+      reel.classList.add('is-playing');
+      if (reduce) reel.classList.add('is-static');
+      playBtn.setAttribute('aria-disabled', 'true');
+      playLabel.textContent = 'Playing';
+      if (timerEl && !reduce) {
+        var t0 = Date.now();
+        timerEl.textContent = '0:00';
+        tick = setInterval(function () { timerEl.textContent = fmtTimer(Date.now() - t0); }, 120);
+      }
+      playTimer = setTimeout(function () { stopPlay('Replay'); }, reduce ? 1800 : PLAY_MS + 250);
+    }
+    playBtn.addEventListener('click', play);
+
     function set(flipped, focusTarget) {
+      if (flipped) stopPlay();
+      reel.classList.remove('is-peek');
       reel.classList.toggle('is-flipped', flipped);
-      toggle.setAttribute('aria-expanded', String(flipped));
+      flipBtn.setAttribute('aria-expanded', String(flipped));
       // the face turned away can't take focus or clicks; both faces stay painted, so the flip never blanks
       frontFace.inert = flipped;
       backFace.inert = !flipped;
       if (focusTarget) focusTarget.focus({ preventScroll: true });
     }
-    toggle.addEventListener('click', function (e) { set(true, back); });
-    back.addEventListener('click', function (e) { set(false, toggle); });
-    // clicking anywhere on the back (not a link or button) flips it back too
+    flipBtn.addEventListener('click', function () { set(true, back); });
+    back.addEventListener('click', function () { set(false, flipBtn); });
+    // Enter or Space on the focused card itself turns it
+    reel.addEventListener('keydown', function (e) {
+      if (e.target !== reel || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      var flipped = reel.classList.contains('is-flipped');
+      set(!flipped, flipped ? flipBtn : back);
+      if (!flipped) back.focus({ preventScroll: true }); else reel.focus({ preventScroll: true });
+    });
     backFace.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
       set(false);
     });
+    reel._set = set;
   });
+
+  // Once, when the page first loads: the first card turns a little and back, to show that the cards flip
+  var peekReel = $('.reel--1');
+  var peeked = false;
+  function peek() {
+    if (peeked || reduce || !peekReel) return;
+    peeked = true;
+    if (peekReel.classList.contains('is-flipped') || peekReel.matches(':hover') || peekReel.contains(document.activeElement)) return;
+    peekReel.classList.add('is-peek');
+    setTimeout(function () { peekReel.classList.remove('is-peek'); }, 800);
+  }
+  if (peekReel) {
+    if (document.readyState === 'complete') setTimeout(peek, 900);
+    else window.addEventListener('load', function () { setTimeout(peek, 900); });
+  }
 
   function addTilt(el, target, max) {
     if (!finePointer) return;
@@ -442,7 +356,64 @@
     });
   }
   $$('.reel').forEach(function (r) { addTilt(r, r, 7); });
-  $$('.tilt').forEach(function (p) { addTilt(p, p, 8); });
+  $$('.tilt').forEach(function (p) { if (!p.querySelector('.ba')) addTilt(p, p, 8); });
+
+  /* ------------------------------------------------------------------
+     The Switch: drag the divider between Day 1 and Day 7
+     ------------------------------------------------------------------ */
+  $$('.ba').forEach(function (ba) {
+    var handle = $('.ba__handle', ba);
+    var dragging = false;
+    function setPos(v) {
+      v = Math.max(0, Math.min(100, v));
+      ba.style.setProperty('--pos', v);
+      handle.setAttribute('aria-valuenow', String(Math.round(v)));
+      handle.setAttribute('aria-valuetext', v <= 2 ? 'All Day 7' : v >= 98 ? 'All Day 1' : Math.round(v) + '% Day 1, ' + Math.round(100 - v) + '% Day 7');
+    }
+    function fromEvent(e) {
+      var r = ba.getBoundingClientRect();
+      setPos(((e.clientX - r.left) / r.width) * 100);
+    }
+    ba.addEventListener('pointerdown', function (e) {
+      dragging = true; ba.classList.add('is-dragging');
+      try { ba.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+      fromEvent(e); handle.focus({ preventScroll: true });
+      e.preventDefault();
+    });
+    ba.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    var end = function () { dragging = false; ba.classList.remove('is-dragging'); };
+    ba.addEventListener('pointerup', end);
+    ba.addEventListener('pointercancel', end);
+    handle.addEventListener('keydown', function (e) {
+      var v = parseFloat(ba.style.getPropertyValue('--pos')) || 50, nv = null;
+      if (e.key === 'ArrowLeft') nv = v - 5;
+      else if (e.key === 'ArrowRight') nv = v + 5;
+      else if (e.key === 'Home') nv = 0;
+      else if (e.key === 'End') nv = 100;
+      if (nv !== null) { e.preventDefault(); e.stopPropagation(); setPos(nv); }
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Scorecard demo: six sliders, a live total, "Shortlisted" at 70 or more
+     ------------------------------------------------------------------ */
+  var demo = $('#score-demo');
+  if (demo) {
+    var inputs = $$('input[type="range"]', demo);
+    var totalEl = $('[data-demo-total]', demo);
+    var tagEl = $('[data-demo-tag]', demo);
+    var update = function () {
+      var sum = 0;
+      inputs.forEach(function (inp) {
+        sum += +inp.value;
+        inp.nextElementSibling.textContent = inp.value + ' / ' + inp.dataset.max;
+      });
+      totalEl.textContent = sum;
+      tagEl.hidden = sum < 70;
+    };
+    inputs.forEach(function (inp) { inp.addEventListener('input', update); });
+    update();
+  }
 
   /* ------------------------------------------------------------------
      Linked chart ↔ table highlighting (budget bar, scorecard bar)
@@ -535,7 +506,7 @@
       weeks: weeks.map(function (w) { return w.classList.contains('is-focus'); }),
       flipped: $$('.reel').map(function (r) { return r.classList.contains('is-flipped'); })
     };
-    details.forEach(function (d) { d.open = true; });
+    details.forEach(function (d) { d.open = false; });
     weeks.forEach(function (w) { w.classList.remove('is-focus'); });
     $$('.reel').forEach(function (r) { r.classList.remove('is-flipped'); });
     $$('.reel__face--back').forEach(function (f) { f.inert = false; });
@@ -560,6 +531,35 @@
   if (printMQ.addEventListener) printMQ.addEventListener('change', onPrintChange);
   else if (printMQ.addListener) printMQ.addListener(onPrintChange);
 
-  /* Start */
-  update();
+  /* ------------------------------------------------------------------
+     Appendix for the PDF: every "Details" block, headed by its slide number
+     and title. Hidden on screen, shown by the print stylesheet.
+     ------------------------------------------------------------------ */
+  (function buildAppendix() {
+    var host = $('main');
+    var sec = document.createElement('section');
+    sec.className = 'appendix';
+    sec.setAttribute('aria-hidden', 'true');
+    sec.innerHTML = '<h2 class="appendix__title">Appendix: details</h2>';
+    slides.forEach(function (slide) {
+      var d = $('.more__d', slide);
+      if (!d) return;
+      var num = $('.eyebrow__num', slide), h = $('h2', slide);
+      var art = document.createElement('article');
+      art.className = 'appendix__item';
+      var head = document.createElement('h3');
+      var hc = h ? h.cloneNode(true) : null;
+      if (hc) $$('[aria-hidden]', hc).forEach(function (n) { n.parentNode.removeChild(n); });
+      head.textContent = (num ? num.textContent + ' · ' : '') + (hc ? hc.textContent.replace(/\s+/g, ' ').trim() : slide.id);
+      art.appendChild(head);
+      var body = $('.more__body', d).cloneNode(true);
+      $$('[id]', body).forEach(function (el) { el.removeAttribute('id'); });
+      $$('[data-key],[data-link]', body).forEach(function (el) { el.removeAttribute('data-key'); el.removeAttribute('data-link'); });
+      $$('details', body).forEach(function (x) { x.open = true; });
+      $$('[tabindex]', body).forEach(function (el) { el.removeAttribute('tabindex'); });
+      art.appendChild(body);
+      sec.appendChild(art);
+    });
+    host.appendChild(sec);
+  })();
 })();
