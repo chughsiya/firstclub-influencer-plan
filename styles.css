@@ -848,7 +848,7 @@ tr[data-key="b-5"] { --row-accent: var(--green); }
   #tracking { --pz: 0.97; }
   #creators-scoring { --pz: 0.9; }
   #budget   { --pz: 0.97; }
-  #who-makes-what { --pz: 0.6; }
+  #who-makes-what { --pz: 0.83; }
   #weeks    { --pz: 0.97; }
   #manage   { --pz: 0.97; }
   #success  { --pz: 0.97; }
@@ -1568,4 +1568,28 @@ body { padding-top: var(--bar); }
   .cover__reels { grid-template-columns: 1fr; justify-items: center; row-gap: var(--s-6); }
   .reel { width: min(100%, 232px); }
   .reel:nth-child(even) { margin-top: 0; }
+}
+
+/* PDF only: 13 pages, no appendix; the website keeps its on-screen behaviour */
+.print-note { display: none; }
+@media print {
+  .appendix { display: none !important; }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  /* slide 12: numbers fit their cards */
+  .tile__big { white-space: normal; font-size: 2.1rem; }
+  .tile__about { font-size: 0.55em; }
+  .print-note { display: block; position: absolute; left: 15mm; right: 15mm; bottom: 7mm; max-width: none; font-size: 11pt; color: var(--ink-soft); margin: 0; }
+  .print-note a { color: var(--green); font-weight: 600; }
+  #success .slide__inner { padding-bottom: 16mm; }
+  /* slide 09: bigger table text, example creator cards stay on the website */
+  #panel-examples, #tab-examples { display: none !important; }
+  #who-makes-what .table--dense { font-size: 1.1rem; }
+  #who-makes-what .table--dense th, #who-makes-what .table--dense td { padding: 0.3rem 0.6rem; }
+  #who-makes-what .head-note { font-size: 1rem; }
+}
+@media print {
+  .sbar__seg { padding: 0.6rem 0.6rem; }
+  .sbar__val { font-size: 1.15rem; }
+  .sbar__pct { font-size: 0.8rem; }
+  .sbar__name { font-size: 0.8rem; }
 }
