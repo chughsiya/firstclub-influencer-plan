@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204b">
+<link rel="stylesheet" href="styles.css?v=20261204f">
 <script>setTimeout(function(){var r=document.documentElement;if(!r.classList.contains("js-ok"))r.classList.remove("js");},2500);</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
   </nav>
   <div class="topbar__actions">
     <p class="topbar__count" aria-live="polite"><span class="sr-only">Slide </span><span data-current></span><span class="topbar__of"> / <span data-total>12</span></span></p>
-    <a class="topbar__pdf" href="assets/Siya-Chugh-FirstClub-Influencer-Plan.pdf?v=20261204e" download="Siya-Chugh-FirstClub-Influencer-Plan.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download PDF</a>
+    <a class="topbar__pdf" href="assets/Siya-Chugh-FirstClub-Influencer-Plan.pdf?v=20261204f" download="Siya-Chugh-FirstClub-Influencer-Plan.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download PDF</a>
     <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="slide-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="topbar__menu-label">Slides</span></button>
   </div>
   <div class="slide-menu" id="slide-menu" hidden>
@@ -832,32 +832,38 @@
       </div>
 
       <div class="tabs__panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan">
+        <div class="disc__bar"><button type="button" class="disc__btn disc__all" data-open-all aria-pressed="false"><span class="disc__all-label">Open all</span></button><span class="disc__bar-note">Each objective opens to show its creators.</span></div>
         <div class="table-wrap" role="region" aria-label="Creators by objective" tabindex="0">
-          <table class="table table--dense table--grouped">
+          <table class="table table--dense table--grouped table--disc">
             <caption class="sr-only">Who makes what: 62 creators, 90 videos. Fees and video counts are estimates, not quotes.</caption>
             <thead><tr><th scope="col">Objective</th><th scope="col">Who</th><th scope="col" class="r">Creators</th><th scope="col" class="r">Videos</th><th scope="col">Goes live on</th><th scope="col" class="r">Budget</th></tr></thead>
-            <tbody class="grp grp--1">
-              <tr><th scope="rowgroup" rowspan="4" class="grp__name">1. Acquisition</th><td>Anchor food creator, 300–500K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and Stories</td><td class="r">₹1.5L</td></tr>
-              <tr><td>Mid-tier, one per city, 100–350K</td><td class="r">2</td><td class="r">2</td><td>YouTube long video and Shorts; Instagram Reel</td><td class="r">₹1.5L</td></tr>
-              <tr><td>Micro home cooks, 20–80K</td><td class="r">12</td><td class="r">24</td><td>Instagram Reels; some YouTube long videos cut into Shorts</td><td class="r">₹3.0L</td></tr>
-              <tr><td>Nano, local creators</td><td class="r">6</td><td class="r">6</td><td>Instagram Reels and Stories</td><td class="r">₹1.0L</td></tr>
+            <tbody class="grp grp--1" data-grp>
+              <tr class="grp__sum"><th scope="row" class="grp__name">1. Acquisition</th><td><button type="button" class="disc__btn grp__btn" aria-expanded="false" aria-controls="g1-r1 g1-r2 g1-r3 g1-r4"><span class="grp__btn-label">Show creators</span></button></td><td class="r">21</td><td class="r">34</td><td></td><td class="r">₹7.0L</td></tr>
+              <tr class="grp__child" id="g1-r1" hidden><td class="grp__pad"><span class="grp__printname">1. Acquisition</span></td><td>Anchor food creator, 300–500K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and Stories</td><td class="r">₹1.5L</td></tr>
+              <tr class="grp__child" id="g1-r2" hidden><td class="grp__pad"></td><td>Mid-tier, one per city, 100–350K</td><td class="r">2</td><td class="r">2</td><td>YouTube long video and Shorts; Instagram Reel</td><td class="r">₹1.5L</td></tr>
+              <tr class="grp__child" id="g1-r3" hidden><td class="grp__pad"></td><td>Micro home cooks, 20–80K</td><td class="r">12</td><td class="r">24</td><td>Instagram Reels; some YouTube long videos cut into Shorts</td><td class="r">₹3.0L</td></tr>
+              <tr class="grp__child" id="g1-r4" hidden><td class="grp__pad"></td><td>Nano, local creators</td><td class="r">6</td><td class="r">6</td><td>Instagram Reels and Stories</td><td class="r">₹1.0L</td></tr>
             </tbody>
-            <tbody class="grp grp--2">
-              <tr><th scope="rowgroup" rowspan="3" class="grp__name">2. Beauty launch</th><td>Dermatologists, 15–150K</td><td class="r">2</td><td class="r">4</td><td>Instagram Reels</td><td class="r">₹1.8L</td></tr>
-              <tr><td>Mid-tier skincare creator, 200–400K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and YouTube Shorts</td><td class="r">₹1.2L</td></tr>
-              <tr><td>Micro skin and hair creators, 15–60K</td><td class="r">10</td><td class="r">20</td><td>Instagram Reels and Stories</td><td class="r">₹2.2L</td></tr>
+            <tbody class="grp grp--2" data-grp>
+              <tr class="grp__sum"><th scope="row" class="grp__name">2. Beauty launch</th><td><button type="button" class="disc__btn grp__btn" aria-expanded="false" aria-controls="g2-r1 g2-r2 g2-r3"><span class="grp__btn-label">Show creators</span></button></td><td class="r">13</td><td class="r">26</td><td></td><td class="r">₹5.2L</td></tr>
+              <tr class="grp__child" id="g2-r1" hidden><td class="grp__pad"><span class="grp__printname">2. Beauty launch</span></td><td>Dermatologists, 15–150K</td><td class="r">2</td><td class="r">4</td><td>Instagram Reels</td><td class="r">₹1.8L</td></tr>
+              <tr class="grp__child" id="g2-r2" hidden><td class="grp__pad"></td><td>Mid-tier skincare creator, 200–400K</td><td class="r">1</td><td class="r">2</td><td>Instagram Reels and YouTube Shorts</td><td class="r">₹1.2L</td></tr>
+              <tr class="grp__child" id="g2-r3" hidden><td class="grp__pad"></td><td>Micro skin and hair creators, 15–60K</td><td class="r">10</td><td class="r">20</td><td>Instagram Reels and Stories</td><td class="r">₹2.2L</td></tr>
             </tbody>
-            <tbody class="grp grp--3">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">3. Ad content</th><td>UGC creators, no posting</td><td class="r">7</td><td class="r">14</td><td>Meta and YouTube ads only</td><td class="r">₹0.7L</td></tr>
-              <tr><td>Expert testimonials for ads</td><td class="r">2</td><td class="r">2</td><td>Meta and YouTube ads only</td><td class="r">₹0.5L</td></tr>
+            <tbody class="grp grp--3" data-grp>
+              <tr class="grp__sum"><th scope="row" class="grp__name">3. Ad content</th><td><button type="button" class="disc__btn grp__btn" aria-expanded="false" aria-controls="g3-r1 g3-r2"><span class="grp__btn-label">Show creators</span></button></td><td class="r">9</td><td class="r">16</td><td></td><td class="r">₹1.2L</td></tr>
+              <tr class="grp__child" id="g3-r1" hidden><td class="grp__pad"><span class="grp__printname">3. Ad content</span></td><td>UGC creators, no posting</td><td class="r">7</td><td class="r">14</td><td>Meta and YouTube ads only</td><td class="r">₹0.7L</td></tr>
+              <tr class="grp__child" id="g3-r2" hidden><td class="grp__pad"></td><td>Expert testimonials for ads</td><td class="r">2</td><td class="r">2</td><td>Meta and YouTube ads only</td><td class="r">₹0.5L</td></tr>
             </tbody>
-            <tbody class="grp grp--4">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">4. Viral</th><td>Quiz host, 50–200K, with ad rights</td><td class="r">1</td><td class="r">6</td><td>Instagram Reels, then ads</td><td class="r">₹1.55L</td></tr>
-              <tr><td>Local creators, quiz copies</td><td class="r">8</td><td class="r">8</td><td>Instagram Reels</td><td class="r">₹0.64L</td></tr>
+            <tbody class="grp grp--4" data-grp>
+              <tr class="grp__sum"><th scope="row" class="grp__name">4. Viral</th><td><button type="button" class="disc__btn grp__btn" aria-expanded="false" aria-controls="g4-r1 g4-r2"><span class="grp__btn-label">Show creators</span></button></td><td class="r">9</td><td class="r">14</td><td></td><td class="r">₹2.19L</td></tr>
+              <tr class="grp__child" id="g4-r1" hidden><td class="grp__pad"><span class="grp__printname">4. Viral</span></td><td>Quiz host, 50–200K, with ad rights</td><td class="r">1</td><td class="r">6</td><td>Instagram Reels, then ads</td><td class="r">₹1.55L</td></tr>
+              <tr class="grp__child" id="g4-r2" hidden><td class="grp__pad"></td><td>Local creators, quiz copies</td><td class="r">8</td><td class="r">8</td><td>Instagram Reels</td><td class="r">₹0.64L</td></tr>
             </tbody>
-            <tbody class="grp grp--5">
-              <tr><th scope="rowgroup" rowspan="2" class="grp__name">5. LinkedIn test</th><td>Skincare experts, 10–30K</td><td class="r">2</td><td class="r">2 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
-              <tr><td>Working professionals, under 10K</td><td class="r">8</td><td class="r">8 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
+            <tbody class="grp grp--5" data-grp>
+              <tr class="grp__sum"><th scope="row" class="grp__name">5. LinkedIn test</th><td><button type="button" class="disc__btn grp__btn" aria-expanded="false" aria-controls="g5-r1 g5-r2"><span class="grp__btn-label">Show creators</span></button></td><td class="r">10</td><td class="r">10 posts</td><td></td><td class="r">₹0.6L</td></tr>
+              <tr class="grp__child" id="g5-r1" hidden><td class="grp__pad"><span class="grp__printname">5. LinkedIn test</span></td><td>Skincare experts, 10–30K</td><td class="r">2</td><td class="r">2 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
+              <tr class="grp__child" id="g5-r2" hidden><td class="grp__pad"></td><td>Working professionals, under 10K</td><td class="r">8</td><td class="r">8 posts</td><td>LinkedIn</td><td class="r">₹0.3L</td></tr>
             </tbody>
             <tbody class="grp grp--other">
               <tr><th scope="row" class="grp__name">Other costs</th><td>Rights, edits, kits, prizes, boosting</td><td class="r"></td><td class="r"></td><td></td><td class="r">₹3.81L</td></tr>
@@ -926,15 +932,17 @@
       </div>
     </header>
 
-    <p class="sr-only" id="weeks-hint">Select a week to focus on it.</p>
-    <ol class="weeks reveal" aria-describedby="weeks-hint">
+    <ol class="weeks reveal">
       <li class="week" style="--spend:3">
-        <button type="button" class="week__head" aria-pressed="false">
+        <div class="week__head">
           <span class="week__num">Week 1</span>
           <span class="week__name">Set up and seed</span>
           <span class="week__spend"><span class="week__spend-bar" aria-hidden="true"></span><span class="week__spend-val">₹3.0L</span><span class="sr-only"> spend</span></span>
-        </button>
+        </div>
         <div class="week__body">
+          <p class="week__total"><span>Total posts</span><b>12</b></p>
+          <button type="button" class="disc__btn week__btn" aria-expanded="true" aria-controls="wk-1-panel"><span class="disc__label">See what goes live</span></button>
+          <div class="disc__panel is-open" id="wk-1-panel"><div class="disc__inner">
           <p class="week__live"><b>Live:</b> 2 dermatologist explainers, 6 nano recipe reels, the first 4 LinkedIn posts</p>
           <dl class="mini">
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
@@ -942,16 +950,19 @@
             <div style="--v:4"><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">4</span></dd></div>
             <div style="--v:0"><dt><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Ads switched on</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">0</span></dd></div>
           </dl>
-          <p class="week__total"><span>Total posts</span><b>12</b></p>
+          </div></div>
         </div>
       </li>
       <li class="week" style="--spend:7">
-        <button type="button" class="week__head" aria-pressed="false">
+        <div class="week__head">
           <span class="week__num">Week 2</span>
           <span class="week__name">Launch</span>
           <span class="week__spend"><span class="week__spend-bar" aria-hidden="true"></span><span class="week__spend-val">₹7.0L</span><span class="sr-only"> spend</span></span>
-        </button>
+        </div>
         <div class="week__body">
+          <p class="week__total"><span>Total posts</span><b>31</b></p>
+          <button type="button" class="disc__btn week__btn" aria-expanded="false" aria-controls="wk-2-panel"><span class="disc__label">See what goes live</span></button>
+          <div class="disc__panel" id="wk-2-panel" inert><div class="disc__inner">
           <p class="week__live"><b>Live:</b> 6 recipes, 16 Switch day-1 posts, 3 beauty launch and expert reels, 6 LinkedIn posts</p>
           <dl class="mini">
             <div style="--v:24"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">24</span></dd></div>
@@ -959,16 +970,19 @@
             <div style="--v:6"><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">6</span></dd></div>
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Ads switched on</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
           </dl>
-          <p class="week__total"><span>Total posts</span><b>31</b></p>
+          </div></div>
         </div>
       </li>
       <li class="week week--peak" style="--spend:6">
-        <button type="button" class="week__head" aria-pressed="false">
+        <div class="week__head">
           <span class="week__num">Week 3</span>
           <span class="week__name">Peak</span>
           <span class="week__spend"><span class="week__spend-bar" aria-hidden="true"></span><span class="week__spend-val">₹6.0L</span><span class="sr-only"> spend</span></span>
-        </button>
+        </div>
         <div class="week__body">
+          <p class="week__total"><span>Total posts</span><b>31</b></p>
+          <button type="button" class="disc__btn week__btn" aria-expanded="false" aria-controls="wk-3-panel"><span class="disc__label">See what goes live</span></button>
+          <div class="disc__panel" id="wk-3-panel" inert><div class="disc__inner">
           <p class="week__live"><b>Live:</b> Safe or Banned? weekend: 6 host clips and 4 local versions. Plus 16 Switch day-7 posts, 4 recipes, 1 beauty reel</p>
           <dl class="mini">
             <div style="--v:30"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">30</span></dd></div>
@@ -976,16 +990,19 @@
             <div style="--v:0"><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">0</span></dd></div>
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Ads switched on</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
           </dl>
-          <p class="week__total"><span>Total posts</span><b>31</b></p>
+          </div></div>
         </div>
       </li>
       <li class="week" style="--spend:4">
-        <button type="button" class="week__head" aria-pressed="false">
+        <div class="week__head">
           <span class="week__num">Week 4</span>
           <span class="week__name">Scale and learn</span>
           <span class="week__spend"><span class="week__spend-bar" aria-hidden="true"></span><span class="week__spend-val">₹4.0L</span><span class="sr-only"> spend</span></span>
-        </button>
+        </div>
         <div class="week__body">
+          <p class="week__total"><span>Total posts</span><b>10</b></p>
+          <button type="button" class="disc__btn week__btn" aria-expanded="false" aria-controls="wk-4-panel"><span class="disc__label">See what goes live</span></button>
+          <div class="disc__panel" id="wk-4-panel" inert><div class="disc__inner">
           <p class="week__live"><b>Live:</b> the Made the Cut reel, 5 recipes, 4 more local quiz versions.</p>
           <dl class="mini">
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
@@ -993,7 +1010,7 @@
             <div style="--v:0"><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">0</span></dd></div>
             <div style="--v:8"><dt><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Ads switched on</dt><dd><span class="mini__bar" aria-hidden="true"></span><span class="mini__n">8</span></dd></div>
           </dl>
-          <p class="week__total"><span>Total posts</span><b>10</b></p>
+          </div></div>
         </div>
       </li>
     </ol>
@@ -1030,33 +1047,30 @@
       <h2 class="reveal" id="manage-title">How I’d brief, manage and amplify</h2>
     </header>
 
-    <ol class="pillars reveal">
-      <li class="pillar">
-        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
-        <h3 class="pillar__name">Brief</h3>
-        <ul>
+    <ol class="pillars steps reveal" data-accordion aria-label="Brief, manage, amplify: three steps">
+      <li class="pillar step is-open">
+        <h3 class="step__h"><button type="button" class="disc__btn step__btn" aria-expanded="true" aria-controls="step-1-panel"><span class="step__num" aria-hidden="true">1</span><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span><span class="pillar__name">Brief</span><span class="step__ctl" aria-hidden="true"></span></button></h3>
+        <div class="disc__panel is-open" id="step-1-panel"><div class="disc__inner"><ul>
           <li>One page: proof point, format rules, reference video.</li>
           <li>No rival brands, no health claims, no read-aloud scripts.</li>
           <li>Paid-partnership label on every post.</li>
-        </ul>
+        </ul></div></div>
       </li>
-      <li class="pillar">
-        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>
-        <h3 class="pillar__name">Manage</h3>
-        <ul>
+      <li class="pillar step">
+        <h3 class="step__h"><button type="button" class="disc__btn step__btn" aria-expanded="false" aria-controls="step-2-panel"><span class="step__num" aria-hidden="true">2</span><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span><span class="pillar__name">Manage</span><span class="step__ctl" aria-hidden="true"></span></button></h3>
+        <div class="disc__panel" id="step-2-panel" inert><div class="disc__inner"><ul>
           <li>One tracker for all 62 creators.</li>
           <li>Nano creators are local people in the two cities.</li>
           <li>Half paid upfront, the rest on the live link.</li>
-        </ul>
+        </ul></div></div>
       </li>
-      <li class="pillar">
-        <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"/></svg></span>
-        <h3 class="pillar__name">Amplify</h3>
-        <ul>
+      <li class="pillar step">
+        <h3 class="step__h"><button type="button" class="disc__btn step__btn" aria-expanded="false" aria-controls="step-3-panel"><span class="step__num" aria-hidden="true">3</span><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"/></svg></span><span class="pillar__name">Amplify</span><span class="step__ctl" aria-hidden="true"></span></button></h3>
+        <div class="disc__panel" id="step-3-panel" inert><div class="disc__inner"><ul>
           <li>Boost new-launch posts within a week.</li>
           <li>FirstClub reposts two or three creator posts a week.</li>
           <li>A signed release before any street clip runs as an ad.</li>
-        </ul>
+        </ul></div></div>
       </li>
     </ol>
 
@@ -1116,31 +1130,36 @@
         <p class="tile__obj">1. Acquisition</p>
         <p class="tile__big"><span class="num" data-count>480</span> to <span class="num" data-count>950</span></p>
         <p class="tile__unit">first orders</p>
-        <p class="tile__means"><span>Success means</span>First orders at a CAC of ₹750 or less, with half ordering again in 30 days</p>
+        <div class="tile__more"><button type="button" class="disc__btn tile__btn" aria-expanded="true" aria-controls="tile-1-panel"><span class="disc__label">What success means</span></button>
+          <div class="disc__panel is-open" id="tile-1-panel"><div class="disc__inner"><p class="tile__means"><span>Success means</span>First orders at a CAC of ₹750 or less, with half ordering again in 30 days</p></div></div></div>
       </li>
       <li class="tile">
         <p class="tile__obj">2. Beauty launch</p>
         <p class="tile__big"><span class="num" data-count>600</span></p>
         <p class="tile__unit">beauty trials</p>
-        <p class="tile__means"><span>Success means</span>Trial, then a full-size purchase</p>
+        <div class="tile__more"><button type="button" class="disc__btn tile__btn" aria-expanded="false" aria-controls="tile-2-panel"><span class="disc__label">What success means</span></button>
+          <div class="disc__panel" id="tile-2-panel" inert><div class="disc__inner"><p class="tile__means"><span>Success means</span>Trial, then a full-size purchase</p></div></div></div>
       </li>
       <li class="tile">
         <p class="tile__obj">3. Ad content</p>
         <p class="tile__big"><span class="num" data-count>24</span></p>
         <p class="tile__unit">videos</p>
-        <p class="tile__means"><span>Success means</span>Creator ads that beat the current best ad</p>
+        <div class="tile__more"><button type="button" class="disc__btn tile__btn" aria-expanded="false" aria-controls="tile-3-panel"><span class="disc__label">What success means</span></button>
+          <div class="disc__panel" id="tile-3-panel" inert><div class="disc__inner"><p class="tile__means"><span>Success means</span>Creator ads that beat the current best ad</p></div></div></div>
       </li>
       <li class="tile">
         <p class="tile__obj">4. Viral</p>
         <p class="tile__big"><span class="num" data-count>100+</span></p>
         <p class="tile__unit">unpaid entries</p>
-        <p class="tile__means"><span>Success means</span>People post their own quiz videos and guesses, not only watch</p>
+        <div class="tile__more"><button type="button" class="disc__btn tile__btn" aria-expanded="false" aria-controls="tile-4-panel"><span class="disc__label">What success means</span></button>
+          <div class="disc__panel" id="tile-4-panel" inert><div class="disc__inner"><p class="tile__means"><span>Success means</span>People post their own quiz videos and guesses, not only watch</p></div></div></div>
       </li>
       <li class="tile">
         <p class="tile__obj">Test and scale</p>
         <p class="tile__big"><span class="tile__about">About</span> <span class="num" data-count>170</span></p>
         <p class="tile__unit">more first orders</p>
-        <p class="tile__means"><span>Success means</span>Top creators keep a similar cost per customer when rebooked</p>
+        <div class="tile__more"><button type="button" class="disc__btn tile__btn" aria-expanded="false" aria-controls="tile-5-panel"><span class="disc__label">What success means</span></button>
+          <div class="disc__panel" id="tile-5-panel" inert><div class="disc__inner"><p class="tile__means"><span>Success means</span>Top creators keep a similar cost per customer when rebooked</p></div></div></div>
       </li>
     </ol>
 
@@ -1171,6 +1190,6 @@
 
 </main>
 
-<script src="script.js?v=20261204b"></script>
+<script src="script.js?v=20261204f"></script>
 </body>
 </html>

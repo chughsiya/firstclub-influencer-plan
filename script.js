@@ -452,21 +452,7 @@
   var budgetLinks = linkGroup($('#budget'), '.sbar__seg', true);
   var scoreLinks = linkGroup($('#creators-scoring'), '.wbar__seg', false);
 
-  /* ------------------------------------------------------------------
-     Week timeline: click a week to focus it
-     ------------------------------------------------------------------ */
   var weeks = $$('.week');
-  weeks.forEach(function (w) {
-    var btn = $('.week__head', w);
-    btn.addEventListener('click', function () {
-      var on = !w.classList.contains('is-focus');
-      weeks.forEach(function (x) {
-        x.classList.remove('is-focus');
-        $('.week__head', x).setAttribute('aria-pressed', 'false');
-      });
-      if (on) { w.classList.add('is-focus'); btn.setAttribute('aria-pressed', 'true'); }
-    });
-  });
 
   /* ------------------------------------------------------------------
      Tabs (creators slide)
@@ -531,6 +517,67 @@
   var onPrintChange = function (e) { if (e.matches) beforePrint(); else afterPrint(); };
   if (printMQ.addEventListener) printMQ.addEventListener('change', onPrintChange);
   else if (printMQ.addListener) printMQ.addListener(onPrintChange);
+
+  /* ------------------------------------------------------------------
+     Progressive disclosure (slides 09 to 12): labelled buttons, keyboard
+     friendly, gentle animation, none under reduced motion
+     ------------------------------------------------------------------ */
+  function setPanel(btn, open) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+    if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+  }
+  $$('.disc__btn[aria-controls]').forEach(function (btn) {
+    if (btn.classList.contains('grp__btn')) return;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      var acc = btn.closest('[data-accordion]');
+      if (acc) {
+        if (!open) return;                       // one step always stays open
+        $$('.disc__btn[aria-controls]', acc).forEach(function (b) { if (b !== btn) setPanel(b, false); });
+      }
+      setPanel(btn, open);
+    });
+  });
+
+  var grpBtns = $$('.grp__btn');
+  var openAllBtn = $('[data-open-all]');
+  function syncAll() {
+    if (!openAllBtn) return;
+    var allOpen = grpBtns.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    openAllBtn.setAttribute('aria-pressed', String(allOpen));
+    $('.disc__all-label', openAllBtn).textContent = allOpen ? 'Close all' : 'Open all';
+  }
+  function setGrp(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    $('.grp__btn-label', btn).textContent = open ? 'Hide creators' : 'Show creators';
+    btn.getAttribute('aria-controls').split(' ').forEach(function (id) {
+      var r = document.getElementById(id);
+      if (!r) return;
+      clearTimeout(r._t);
+      if (open) {
+        r.hidden = false; r.classList.remove('is-leaving');
+        if (!reduce) { r.classList.add('is-entering'); r._t = setTimeout(function () { r.classList.remove('is-entering'); }, 320); }
+      } else if (reduce) {
+        r.hidden = true;
+      } else {
+        r.classList.remove('is-entering'); r.classList.add('is-leaving');
+        r._t = setTimeout(function () { r.hidden = true; r.classList.remove('is-leaving'); }, 240);
+      }
+    });
+    syncAll();
+  }
+  grpBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { setGrp(btn, btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+  if (openAllBtn) {
+    openAllBtn.addEventListener('click', function () {
+      var open = openAllBtn.getAttribute('aria-pressed') !== 'true';
+      grpBtns.forEach(function (b) { setGrp(b, open); });
+    });
+  }
 
   /* ------------------------------------------------------------------
      Appendix for the PDF: every "Details" block, headed by its slide number
