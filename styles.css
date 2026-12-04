@@ -1780,3 +1780,6 @@ body { padding-top: var(--bar); }
   .reel__face--back { order: 3; }
   .fslide .reel--solo { width: 10.75rem; }
 }
+
+/* Format slides: one stat-rule style on all four */
+.fslide .stats > div { border-top: 2px solid var(--green); padding-top: var(--s-2); padding-bottom: var(--s-2); }
