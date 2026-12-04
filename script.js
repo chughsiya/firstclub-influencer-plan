@@ -139,6 +139,7 @@
     if (!isNext && !isPrev && k !== 'Home' && k !== 'End') return;
     if (e.shiftKey || printState) return;
     if (proc && !proc.hidden) return;
+    if (vid && !vid.hidden) return;
     if (ownsArrows(e.target)) return;
     if (!menu.hidden) return;
     e.preventDefault();
@@ -247,43 +248,69 @@
   }
 
   /* ------------------------------------------------------------------
-     Reel cards on the cover: "Play" acts the format out for about three
-     seconds, "See details" turns the card over. Tilt on fine pointers.
+     Reel cards on the cover: "Play" opens the reel's video, "See details"
+     turns the card over. Tilt on fine pointers.
      ------------------------------------------------------------------ */
-  var PLAY_MS = 3000;
-  function fmtTimer(ms) { var s = Math.min(3, Math.floor(ms / 1000)); return '0:0' + s; }
+  /* Reel video overlay: a 9:16 player over the page. The iframe exists only while it is open. */
+  var vid = $('#video');
+  var vidFrame = vid ? $('[data-video-frame]', vid) : null;
+  var vidDrive = vid ? $('[data-video-drive]', vid) : null;
+  var vidClose = vid ? $('[data-video-close]', vid) : null;
+  var vidOpener = null;
+  function lockPage(on) {
+    root.style.overflow = on ? 'hidden' : '';
+    document.body.style.overflow = on ? 'hidden' : '';
+    $('main').inert = on;
+    topbar.inert = on;
+  }
+  function openVideo(id, opener, title) {
+    if (!vid) return;
+    vidOpener = opener;
+    var f = document.createElement('iframe');
+    f.src = 'https://drive.google.com/file/d/' + id + '/preview';
+    f.title = title;
+    f.allow = 'autoplay; fullscreen; encrypted-media';
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'no-referrer');
+    vidFrame.appendChild(f);
+    vidDrive.href = 'https://drive.google.com/file/d/' + id + '/view';
+    vid.hidden = false;
+    lockPage(true);
+    vidClose.focus();
+  }
+  function closeVideo() {
+    if (!vid || vid.hidden) return;
+    vid.hidden = true;
+    vidFrame.textContent = '';        // removing the iframe stops the video
+    lockPage(false);
+    if (vidOpener) vidOpener.focus({ preventScroll: true });
+  }
+  if (vid) {
+    vidClose.addEventListener('click', closeVideo);
+    vid.addEventListener('click', function (e) { if (e.target === vid || e.target.classList.contains('video__stack')) closeVideo(); });
+    document.addEventListener('keydown', function (e) {
+      if (vid.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeVideo(); return; }
+      if (e.key === 'Tab') {
+        var f = [vidClose, vidDrive];
+        var i = f.indexOf(document.activeElement);
+        if (i < 0) { e.preventDefault(); f[0].focus(); }
+        else if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
 
   $$('.reel').forEach(function (reel) {
     var flipBtn = $('.reel__btn--flip', reel);
     var playBtn = $('.reel__btn--play', reel);
-    var playLabel = $('[data-play-label]', reel);
     var back = $('.reel__back', reel);
     var frontFace = $('.reel__face--front', reel);
     var backFace = $('.reel__face--back', reel);
-    var timerEl = $('[data-timer]', reel);
-    var playTimer = null, tick = null;
-
-    function stopPlay(label) {
-      clearTimeout(playTimer); clearInterval(tick);
-      reel.classList.remove('is-playing', 'is-static');
-      playBtn.removeAttribute('aria-disabled');
-      if (label) playLabel.textContent = label;
-      if (timerEl) timerEl.textContent = '0:03';
-    }
-    function play() {
-      if (reel.classList.contains('is-playing')) return;
-      reel.classList.add('is-playing');
-      if (reduce) reel.classList.add('is-static');
-      playBtn.setAttribute('aria-disabled', 'true');
-      playLabel.textContent = 'Playing';
-      if (timerEl && !reduce) {
-        var t0 = Date.now();
-        timerEl.textContent = '0:00';
-        tick = setInterval(function () { timerEl.textContent = fmtTimer(Date.now() - t0); }, 120);
-      }
-      playTimer = setTimeout(function () { stopPlay('Replay'); }, reduce ? 1800 : PLAY_MS + 250);
-    }
-    playBtn.addEventListener('click', play);
+    function stopPlay() {}
+    playBtn.addEventListener('click', function () {
+      openVideo(playBtn.getAttribute('data-video'), playBtn, playBtn.getAttribute('aria-label').replace(/^Play the /, ''));
+    });
     if (!flipBtn) return;   // the phone on a format slide has no back
 
     function set(flipped, focusTarget) {

@@ -1391,70 +1391,6 @@ body { padding-top: var(--bar); }
 
 /* The frame hosts a short acted-out preview. Final state is the default; the animations run from the start state. */
 .reel__frame { overflow: hidden; }
-.reel__stage { position: absolute; inset: 0; display: none; background: var(--screen); color: var(--screen-ink); z-index: 2; overflow: hidden; }
-.reel.is-playing .reel__stage { display: block; }
-.st { position: absolute; display: block; }
-/* Cart to Counter */
-.st-bag { left: 28%; bottom: 12%; width: 44%; height: 38%; border: 3px solid var(--screen-ink); border-radius: 4px 4px 12px 12px; opacity: 0; }
-.st-bag::before { content: ""; position: absolute; left: 20%; top: -34%; width: 60%; height: 34%; border: 3px solid var(--screen-ink); border-bottom: 0; border-radius: 40px 40px 0 0; }
-.st-bowl { left: 24%; bottom: 14%; width: 52%; height: 28%; background: var(--screen-ink); border-radius: 0 0 120px 120px; }
-.st-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--screen); bottom: 38%; }
-.st-d1 { left: 38%; background: var(--yellow); }
-.st-d2 { left: 48%; background: var(--maroon); bottom: 41%; }
-.st-d3 { left: 58%; background: var(--green); }
-/* Safe or Banned? */
-.st-mic { left: 16%; bottom: 10%; width: 14px; height: 54px; background: var(--ink); border-radius: 8px 8px 4px 4px; transform-origin: 50% 100%; transform: rotate(20deg); }
-.st-mic::before { content: ""; position: absolute; left: -7px; top: -22px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); }
-.st-q { right: 18%; top: 10%; font-family: var(--font-head); font-size: 4.5rem; font-weight: 700; line-height: 1; color: var(--maroon); opacity: 0; }
-.st-chip { right: 8%; left: auto; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: var(--r-pill); line-height: 1.2; max-width: 66%; }
-.st-chip1 { top: 22%; background: var(--ink); color: var(--yellow); }
-.st-chip2 { top: 50%; border: 1.5px solid var(--ink); }
-/* The Switch */
-.st-jar { top: 24%; width: 38%; height: 50%; border: 3px solid var(--screen-ink); border-radius: 8px; }
-.st-jar::before { content: ""; position: absolute; left: 12%; right: 12%; top: -14%; height: 14%; background: var(--screen-ink); border-radius: 4px 4px 0 0; }
-.st-old { left: 31%; border-style: dashed; opacity: 0; transform: translateX(-140%); }
-.st-new { left: 31%; background: var(--screen-ink); }
-.st-new::after { content: ""; position: absolute; left: 14%; right: 14%; top: 32%; height: 24%; background: var(--maroon); border-radius: 3px; }
-.st-day { left: 0; right: 0; top: 4%; text-align: center; font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; }
-.st-day1 { opacity: 0; }
-/* Made the Cut */
-.st-timer { left: 50%; top: 8%; transform: translateX(-50%); font-family: var(--font-head); font-size: 1.9rem; font-weight: 700; border: 2px solid var(--ink); border-radius: var(--r-pill); padding: 0.1rem 1rem; font-variant-numeric: tabular-nums; }
-.st-steps { left: 18%; top: 38%; display: grid; gap: 0.45rem; font-size: 0.875rem; font-weight: 600; }
-.st-step { display: flex; align-items: center; gap: 0.5rem; }
-.st-step::before { content: "✓"; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--green); background: var(--green); color: var(--cream); font-size: 0.7rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .reel.is-playing:not(.is-static) .st-bag { animation: bagLife 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-bowl { animation: bowlLife 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-dot { animation: dotDrop 1.3s cubic-bezier(.4, 0, .9, .6) both; }
-  .reel.is-playing:not(.is-static) .st-d1 { animation-delay: 0.15s; }
-  .reel.is-playing:not(.is-static) .st-d2 { animation-delay: 0.5s; }
-  .reel.is-playing:not(.is-static) .st-d3 { animation-delay: 0.85s; }
-  .reel.is-playing:not(.is-static) .st-mic { animation: micTilt 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-q { animation: qFlip 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-chip { animation: chipIn 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-chip2 { animation-delay: 0.3s; }
-  .reel.is-playing:not(.is-static) .st-old { animation: jarOut 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-new { animation: jarIn 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-day1 { animation: day1 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-day7 { animation: day7 3s ease both; }
-  .reel.is-playing:not(.is-static) .st-step::before { animation: tickIn 0.35s ease both; animation-delay: var(--d, 0.5s); }
-  .reel.is-playing:not(.is-static) .s1::before { --d: 0.4s; }
-  .reel.is-playing:not(.is-static) .s2::before { --d: 1.0s; }
-  .reel.is-playing:not(.is-static) .s3::before { --d: 1.6s; }
-  .reel.is-playing:not(.is-static) .s4::before { --d: 2.2s; }
-}
-@keyframes bagLife { 0% { opacity: 0; transform: translateY(24px); } 10%, 68% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: scale(0.7); } }
-@keyframes bowlLife { 0%, 70% { opacity: 0; transform: scale(0.6); } 90%, 100% { opacity: 1; transform: none; } }
-@keyframes dotDrop { 0% { opacity: 0; transform: translateY(-160px); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes micTilt { 0%, 10% { transform: rotate(-12deg); } 45%, 100% { transform: rotate(20deg); } }
-@keyframes qFlip { 0% { opacity: 0; transform: scale(0.4); } 14% { opacity: 1; transform: none; } 48% { opacity: 1; transform: rotateY(0); } 62%, 100% { opacity: 0; transform: rotateY(90deg); } }
-@keyframes chipIn { 0%, 58% { opacity: 0; transform: translateY(10px); } 76%, 100% { opacity: 1; transform: none; } }
-@keyframes jarOut { 0% { opacity: 1; transform: none; } 45%, 100% { opacity: 0; transform: translateX(-140%); } }
-@keyframes jarIn { 0%, 30% { opacity: 0; transform: translateX(140%); } 70%, 100% { opacity: 1; transform: none; } }
-@keyframes day1 { 0% { opacity: 1; } 44% { opacity: 1; } 52%, 100% { opacity: 0; } }
-@keyframes day7 { 0%, 50% { opacity: 0; } 64%, 100% { opacity: 1; } }
-@keyframes tickIn { from { background: transparent; color: transparent; } }
 
 /* The Switch slide: drag the divider between Day 1 and Day 7 */
 .phone .ba, .phone .ba * { cursor: ew-resize; }
@@ -1551,8 +1487,6 @@ body { padding-top: var(--bar); }
 .ba__drag { top: calc(76% + 1.25rem); font-size: 0.6875rem; }
 .reel .reel__ctrls { margin: 0.55rem 0.85rem 0; }
 .reel .reel__caption { padding: 0.55rem 0.85rem 0; }
-.st-jar { top: 32%; height: 48%; }
-.st-day { top: 3%; }
 
 /* Scorecard: wider table, the three rules as one-line rows */
 @media screen and (min-width: 1025px) {
@@ -1817,3 +1751,25 @@ body { padding-top: var(--bar); }
 }
 @media screen and (min-width: 1025px) and (min-height: 800px) { .fslide__body { margin-top: 0.6rem; } }
 @media screen and (min-width: 1025px) { .fslide__body { align-self: stretch; align-content: space-between; } }
+
+/* ---------- Reel video overlay ---------- */
+.video { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; background: rgb(6 10 8 / 0.93); padding: 1rem; }
+.video[hidden] { display: none; }
+.video__stack { display: grid; justify-items: center; gap: 0.75rem; width: 100%; }
+.video__frame {
+  position: relative; aspect-ratio: 9 / 16; height: min(calc(100vh - 8.5rem), calc((100vw - 2rem) * 16 / 9)); max-width: calc(100vw - 2rem);
+  background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.6);
+}
+@supports (height: 100dvh) { .video__frame { height: min(calc(100dvh - 8.5rem), calc((100vw - 2rem) * 16 / 9)); } }
+.video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video__drive { color: var(--cream); font-size: var(--fs-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.video__drive:hover { color: var(--yellow); }
+.video__drive:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 4px; }
+.video__close {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1.2rem;
+  border: 1.5px solid var(--cream); border-radius: var(--r-pill); background: transparent; color: var(--cream); font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.video__close:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.video__close:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.video__close .icon { width: 1rem; height: 1rem; }
+@media print { .video { display: none !important; } }
