@@ -141,27 +141,11 @@
     if (ownsArrows(e.target)) return;
     if (!menu.hidden) return;
     e.preventDefault();
-    hideHint();
     if (isNext) next(); else if (isPrev) prev(); else if (k === 'Home') goTo(0); else goTo(total - 1);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); closeMenu(true); }
   });
-
-  /* First visit only: a small "Use ← → to move" hint */
-  var hint = $('#key-hint');
-  var hintSeen = false;
-  try { hintSeen = !!window.localStorage.getItem('fc-hint-seen'); } catch (err) { hintSeen = false; }
-  function hideHint() {
-    if (!hint || hint.hidden) return;
-    hint.classList.add('is-gone');
-    setTimeout(function () { hint.hidden = true; }, reduce ? 0 : 400);
-    try { window.localStorage.setItem('fc-hint-seen', '1'); } catch (err) { /* private mode */ }
-  }
-  if (hint && !hintSeen && finePointer) {
-    setTimeout(function () { hint.hidden = false; }, 1200);
-    window.addEventListener('scroll', hideHint, { passive: true, once: true });
-  }
 
   /* Format slides: size the large phone to the room under the heading */
   var roomMQ = window.matchMedia('screen and (min-width: 1025px)');
