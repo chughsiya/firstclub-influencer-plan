@@ -1769,3 +1769,14 @@ body { padding-top: var(--bar); }
 .zoom img { max-width: calc(100vw - 2rem); max-height: calc(100vh - 5rem); width: auto; height: auto; object-fit: contain; border: 12px solid #fff; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.6); }
 @supports (height: 100dvh) { .zoom img { max-height: calc(100dvh - 5rem); } }
 @media print { .process-sec, .zoom { display: none !important; } }
+
+/* "Watch the reel": PDF only, under each phone */
+.reel__watch { display: none; }
+@media print {
+  .reel { display: flex; flex-direction: column; align-items: stretch; }
+  .reel__card { display: contents; }
+  .reel__face--front { order: 1; }
+  .reel__watch { display: block; order: 2; text-align: center; margin-top: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--maroon); text-decoration: underline; text-underline-offset: 0.2em; }
+  .reel__face--back { order: 3; }
+  .fslide .reel--solo { width: 10.75rem; }
+}
