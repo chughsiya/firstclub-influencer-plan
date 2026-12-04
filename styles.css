@@ -1802,3 +1802,25 @@ body { padding-top: var(--bar); }
   .reel--solo .reel__face--front { position: relative; inset: auto; display: block; aspect-ratio: 9 / 18.5; }
   .reel--solo .reel__frame { border-radius: 0; }
 }
+
+/* ---------- Cover reels on phones: one swipeable row (under 768px only) ---------- */
+.reel-nav { display: none; }
+@media screen and (max-width: 767px) {
+  .slide--cover .cover__reels {
+    display: flex; grid-template-columns: none; gap: 16px; max-width: none; width: auto;
+    margin-inline: calc(var(--pad-x) * -1); padding: 0.5rem var(--pad-x) 0.75rem;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0;
+  }
+  .slide--cover .cover__reels::-webkit-scrollbar { display: none; }
+  .slide--cover .cover__reels .reel { flex: 0 0 62vw; width: 62vw; margin-top: 0; scroll-snap-align: start; }
+  .slide--cover .cover__reels .reel:nth-child(even) { margin-top: 0; }
+  .slide--cover .cover__reels::after { content: ""; flex: 0 0 1px; }
+  .reel-nav { display: grid; justify-items: start; gap: 0.5rem; grid-column: 1 / -1; }
+  .reel-nav__dots { display: flex; gap: 0.5rem; }
+  .reel-nav__dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--line); transition: background var(--t-fast), transform var(--t-fast); }
+  .reel-nav__dots i.is-on { background: var(--green); transform: scale(1.25); }
+  .reel-nav__label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); }
+}
+@media print { .reel-nav { display: none !important; } }

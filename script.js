@@ -387,6 +387,25 @@
     reel._set = set;
   });
 
+  // Phones: dots under the swipeable row show which reel is in view
+  var reelRow = $('.cover__reels');
+  var reelDots = $$('.reel-nav__dots i');
+  if (reelRow && reelDots.length) {
+    var dotTick = false;
+    reelRow.addEventListener('scroll', function () {
+      if (dotTick) return;
+      dotTick = true;
+      requestAnimationFrame(function () {
+        dotTick = false;
+        var cards = $$('.reel', reelRow);
+        var x = reelRow.scrollLeft + 1, best = 0, bestD = Infinity;
+        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - parseFloat(getComputedStyle(reelRow).paddingLeft) - x + 1); if (d < bestD) { bestD = d; best = i; } });
+        if (reelRow.scrollLeft + reelRow.clientWidth >= reelRow.scrollWidth - 2) best = cards.length - 1;
+        reelDots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+      });
+    }, { passive: true });
+  }
+
   // Once, when the page first loads: the first card turns a little and back, to show that the cards flip
   var peekReel = $('.reel--1');
   var peeked = false;
