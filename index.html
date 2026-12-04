@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204j">
+<link rel="stylesheet" href="styles.css?v=20261204k">
 <script>setTimeout(function(){var r=document.documentElement;if(!r.classList.contains("js-ok"))r.classList.remove("js");},2500);</script>
 </head>
 <body>
@@ -387,16 +387,29 @@
       <p class="format__hook reveal">Decide what to eat, order it fresh, and cook it.</p>
     </header>
     <div class="fslide__phone reveal">
-      <div class="phone phone--lg tilt" role="img" aria-label="Illustration of a Cart to Counter reel: a dish is picked, ordered and cooked">
-          <span class="phone__notch"></span>
-          <span class="reel__tag">Reel · 01</span>
-          <div class="viz viz--cart">
-            <span class="viz__pill">a smoothie</span>
-            <span class="viz__pill">overnight oats</span>
-            <span class="viz__pill viz__pill--on">a 15-minute dinner</span>
-            <svg class="icon viz__bag"><use href="#i-bag"/></svg>
+      <div class="reel reel--1 reel--solo">
+        <div class="reel__card">
+          <div class="reel__face reel__face--front phone">
+          <span class="phone__notch" aria-hidden="true"></span>
+          <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 01</span></span>
+          <span class="reel__frame">
+            <img class="reel__media" src="assets/reel-cart-to-counter.svg" alt="Illustration: a grocery bag of fresh ingredients beside a smoothie and a bowl of overnight oats" width="200" height="210">
+            <span class="reel__stage stage--cart" aria-hidden="true">
+              <span class="st st-bag"></span>
+              <span class="st st-bowl"></span>
+              <span class="st st-dot st-d1"></span><span class="st st-dot st-d2"></span><span class="st st-dot st-d3"></span>
+            </span>
+          </span>
+          <div class="reel__caption">
+            <p class="reel__name">Cart to Counter</p>
+            <p class="reel__hook">Decide what to eat, order it fresh, and cook it.</p>
+          </div>
+          <div class="reel__ctrls">
+            <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Cart to Counter preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+          </div>
           </div>
         </div>
+      </div>
     </div>
     <div class="fslide__body reveal">
       <dl class="rows">
@@ -437,16 +450,30 @@
       <p class="format__hook reveal">A street quiz: is this ingredient on FirstClub’s banned list?</p>
     </header>
     <div class="fslide__phone reveal">
-      <div class="phone phone--lg tilt" role="img" aria-label="Illustration of a Safe or Banned? reel: an ingredient is named, then answered as on the banned list or allowed">
-          <span class="phone__notch"></span>
-          <span class="reel__tag">Reel · 02</span>
-          <div class="viz viz--quiz">
-            <span class="viz__q">?</span>
-            <span class="viz__pill viz__pill--dark">On FirstClub’s banned list</span>
-            <span class="viz__pill">Allowed</span>
-            <span class="viz__timer"><svg class="icon"><use href="#i-clock"/></svg>20 seconds</span>
+      <div class="reel reel--2 reel--solo">
+        <div class="reel__card">
+          <div class="reel__face reel__face--front phone">
+          <span class="phone__notch" aria-hidden="true"></span>
+          <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 02</span></span>
+          <span class="reel__frame">
+            <img class="reel__media" src="assets/reel-safe-or-banned.svg" alt="Illustration: a street microphone, a question mark, and an ingredient label under a magnifying glass" width="200" height="210">
+            <span class="reel__stage stage--quiz" aria-hidden="true">
+              <span class="st st-mic"></span>
+              <span class="st st-q">?</span>
+              <span class="st st-chip st-chip1">On FirstClub’s banned list</span>
+              <span class="st st-chip st-chip2">Allowed</span>
+            </span>
+          </span>
+          <div class="reel__caption">
+            <p class="reel__name">Safe or Banned?</p>
+            <p class="reel__hook">A street quiz: is this ingredient on FirstClub’s banned list?</p>
+          </div>
+          <div class="reel__ctrls">
+            <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Safe or Banned? preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+          </div>
           </div>
         </div>
+      </div>
     </div>
     <div class="fslide__body reveal">
       <dl class="rows">
@@ -493,15 +520,30 @@
       <p class="format__hook reveal">Use a FirstClub product for a week and show day 1 and day 7: a kitchen staple, a bathroom product, or beauty samples.</p>
     </header>
     <div class="fslide__phone reveal">
-      <div class="phone phone--lg tilt" role="group" aria-label="The Switch reel: drag the handle to compare day 1 with day 7">
-          <span class="phone__notch"></span>
-          <span class="reel__tag">Reel · 03</span>
-          <div class="viz viz--switch ba" style="--pos: 50">
-            <div class="ba__layer ba__new" aria-hidden="true"><span class="ba__tag">Day 7</span><span class="viz__label viz__label--new"><i>New</i><b></b><b></b><b></b></span></div>
-            <div class="ba__layer ba__old" aria-hidden="true"><span class="ba__tag">Day 1</span><span class="viz__label viz__label--old"><i>Old</i><b></b><b></b><b></b></span></div>
-            <div class="ba__handle" role="slider" tabindex="0" aria-label="Compare Day 1 and Day 7" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half Day 1, half Day 7"><span class="ba__knob" aria-hidden="true">‹ ›</span><span class="ba__drag">Drag</span></div>
+      <div class="reel reel--3 reel--solo">
+        <div class="reel__card">
+          <div class="reel__face reel__face--front phone">
+          <span class="phone__notch" aria-hidden="true"></span>
+          <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 03</span></span>
+          <span class="reel__frame">
+            <img class="reel__media" src="assets/reel-the-switch.svg" alt="Illustration: an old jar with a blurred label swapped for a new jar and a pump bottle" width="200" height="210">
+            <span class="reel__stage stage--switch" aria-hidden="true">
+              <span class="st st-jar st-old"></span>
+              <span class="st st-jar st-new"></span>
+              <span class="st st-day st-day1">Day 1</span>
+              <span class="st st-day st-day7">Day 7</span>
+            </span>
+          </span>
+          <div class="reel__caption">
+            <p class="reel__name">The Switch</p>
+            <p class="reel__hook">Use a FirstClub product for a week and show day 1 and day 7: a kitchen staple, a bathroom product, or beauty samples.</p>
+          </div>
+          <div class="reel__ctrls">
+            <button class="reel__btn reel__btn--play" type="button" aria-label="Play the The Switch preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+          </div>
           </div>
         </div>
+      </div>
     </div>
     <div class="fslide__body reveal">
       <dl class="rows">
@@ -538,14 +580,28 @@
       <p class="format__hook reveal">A fast, timed reel from inside a clubhouse: what gets in, and what doesn’t.</p>
     </header>
     <div class="fslide__phone reveal">
-      <div class="phone phone--lg tilt" role="img" aria-label="Illustration of a Made the Cut reel: one order on a timer through arrival, check, pack and dispatch">
-          <span class="phone__notch"></span>
-          <span class="reel__tag">Reel · 04</span>
-          <div class="viz viz--cut">
-            <span class="viz__timer"><svg class="icon"><use href="#i-clock"/></svg>60 to 90 seconds</span>
-            <ol class="viz__steps"><li>arrival</li><li>check</li><li>pack</li><li>dispatch</li></ol>
+      <div class="reel reel--4 reel--solo">
+        <div class="reel__card">
+          <div class="reel__face reel__face--front phone">
+          <span class="phone__notch" aria-hidden="true"></span>
+          <span class="reel__top" aria-hidden="true"><span class="reel__tag">Reel · 04</span></span>
+          <span class="reel__frame">
+            <img class="reel__media" src="assets/reel-made-the-cut.svg" alt="Illustration: a crate of produce, a quality checklist with ticks and a cross, and a stopwatch" width="200" height="210">
+            <span class="reel__stage stage--cut" aria-hidden="true">
+              <span class="st st-timer"><span data-timer>0:03</span></span>
+              <span class="st st-steps"><span class="st-step s1">arrival</span><span class="st-step s2">check</span><span class="st-step s3">pack</span><span class="st-step s4">dispatch</span></span>
+            </span>
+          </span>
+          <div class="reel__caption">
+            <p class="reel__name">Made the Cut</p>
+            <p class="reel__hook">A fast, timed reel from inside a clubhouse: what gets in, and what doesn’t.</p>
+          </div>
+          <div class="reel__ctrls">
+            <button class="reel__btn reel__btn--play" type="button" aria-label="Play the Made the Cut preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-play-label>Play</span></button>
+          </div>
           </div>
         </div>
+      </div>
     </div>
     <div class="fslide__body reveal">
       <dl class="rows">
@@ -1205,6 +1261,6 @@
 
 </main>
 
-<script src="script.js?v=20261204j"></script>
+<script src="script.js?v=20261204k"></script>
 </body>
 </html>

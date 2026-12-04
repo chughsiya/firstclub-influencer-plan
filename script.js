@@ -153,14 +153,16 @@
   function sizePhones() {
     var vh = window.innerHeight - barH();
     $$('.fslide').forEach(function (sl) {
-      var ph = $('.fslide__phone .phone', sl);
+      var ph = $('.fslide__phone .reel', sl);
       if (!ph) return;
       if (!roomMQ.matches) { ph.style.removeProperty('zoom'); return; }
       ph.style.zoom = 1;
       var head = $('.slide__head', sl).getBoundingClientRect().height;
+      var body = $('.fslide__body', sl).getBoundingClientRect().height;
       var cs = getComputedStyle(sl);
-      var room = vh - head - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 24;
-      var z = Math.max(1.2, Math.min(1.7, room / ph.getBoundingClientRect().height));
+      var room = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 16;
+      var want = Math.min(body, room) - head - 24;   // phone column as tall as the right column
+      var z = Math.max(1.2, Math.min(1.6, want / ph.getBoundingClientRect().height));
       ph.style.zoom = z.toFixed(3);
     });
   }
@@ -282,6 +284,7 @@
       playTimer = setTimeout(function () { stopPlay('Replay'); }, reduce ? 1800 : PLAY_MS + 250);
     }
     playBtn.addEventListener('click', play);
+    if (!flipBtn) return;   // the phone on a format slide has no back
 
     function set(flipped, focusTarget) {
       if (flipped) stopPlay();
@@ -476,11 +479,11 @@
     printState = {
       details: details.map(function (d) { return d.open; }),
       weeks: weeks.map(function (w) { return w.classList.contains('is-focus'); }),
-      flipped: $$('.reel').map(function (r) { return r.classList.contains('is-flipped'); })
+      flipped: $$('.reel:not(.reel--solo)').map(function (r) { return r.classList.contains('is-flipped'); })
     };
     details.forEach(function (d) { d.open = false; });
     weeks.forEach(function (w) { w.classList.remove('is-focus'); });
-    $$('.reel').forEach(function (r) { r.classList.remove('is-flipped'); });
+    $$('.reel:not(.reel--solo)').forEach(function (r) { r.classList.remove('is-flipped'); });
     $$('.reel__face--back').forEach(function (f) { f.inert = false; });
     budgetLinks.clear(); scoreLinks.clear();
   }
@@ -488,7 +491,7 @@
     if (!printState) return;
     $$('details').forEach(function (d, i) { d.open = printState.details[i]; });
     weeks.forEach(function (w, i) { w.classList.toggle('is-focus', printState.weeks[i]); });
-    $$('.reel').forEach(function (r, i) {
+    $$('.reel:not(.reel--solo)').forEach(function (r, i) {
       r.classList.toggle('is-flipped', printState.flipped[i]);
       $('.reel__face--front', r).inert = printState.flipped[i];
       $('.reel__face--back', r).inert = !printState.flipped[i];

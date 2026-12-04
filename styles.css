@@ -1799,3 +1799,21 @@ body { padding-top: var(--bar); }
 .note-photo.is-zoomed { width: 100%; max-width: 1418px; }
 .note-photo.is-zoomed img { width: 100%; max-width: 100%; }
 .note-photo__hint { margin: 0; }
+
+/* ---------- Format slides: the cover's reel phone, right column level with the title ---------- */
+.fslide .reel--solo { width: 10.75rem; margin: 0; zoom: 1.3; }
+.fslide .reel--solo .phone { width: auto; padding: 0; zoom: 1; }
+.fslide .reel--solo .reel__card { transform: none; }
+.fslide .slide__head { align-self: start; }
+.fslide__phone { align-self: start; }
+.fslide__body { align-self: start; }
+.fslide { align-content: center; align-items: start; }
+@media screen and (max-width: 1024px) {
+  .fslide .reel--solo { zoom: 1.1; }
+  .fslide__phone { justify-self: center; }
+}
+@media print {
+  .fslide .reel--solo { zoom: 1.2; }
+}
+@media screen and (min-width: 1025px) and (min-height: 800px) { .fslide__body { margin-top: 0.6rem; } }
+@media screen and (min-width: 1025px) { .fslide__body { align-self: stretch; align-content: space-between; } }
