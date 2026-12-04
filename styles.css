@@ -1780,3 +1780,12 @@ body { padding-top: var(--bar); }
   .slide--cover .cover__stats dt { font-size: clamp(1.9rem, 1rem + 1.8vw, 2.75rem); }
   .cover__cta { margin-top: var(--s-4); }
 }
+
+/* Process panel: photo shown large and never wider than the screen */
+.process__scroll { overflow-x: hidden; overflow-y: auto; align-items: center; padding: 4.5rem 2% 2.5rem; }
+.note-photo { transform: none; box-sizing: border-box; width: min(760px, 95.8%); }
+.note-photo img, .note-photo.is-zoomed img { display: block; width: 100%; height: auto; max-width: 100%; }
+.note-photo.is-zoomed { transform: none; width: min(1200px, 100%); }
+.note-photo__btn { width: 100%; }
+.note-photo__tape { transform: translateX(-50%) rotate(-3deg); }
+.note-photo__hint { margin: calc(var(--s-3) * -1) 0 0; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); max-width: none; text-align: center; }

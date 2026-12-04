@@ -577,6 +577,8 @@
     photoFig.classList.toggle('is-zoomed', on);
     photoBtn.setAttribute('aria-pressed', String(on));
     photoBtn.setAttribute('aria-label', on ? 'Shrink the notes photo' : 'Zoom the notes photo to full size');
+    var hintEl = $('[data-photo-hint]', proc);
+    if (hintEl) hintEl.textContent = on ? 'Click to shrink' : 'Click to zoom';
     if (!on) $('.process__scroll', proc).scrollTop = 0;
   }
   function lockPage(on) {
