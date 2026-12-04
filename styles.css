@@ -1702,8 +1702,8 @@ body { padding-top: var(--bar); }
 @media print {
   .fslide .reel--solo { zoom: 1.2; }
 }
-@media screen and (min-width: 1025px) and (min-height: 800px) { .fslide__body { margin-top: 0.6rem; } }
-@media screen and (min-width: 1025px) { .fslide__body { align-self: stretch; align-content: space-between; } }
+@media screen and (min-width: 1025px) { .fslide__body { align-self: start; align-content: start; gap: 2.5rem; } }
+@media screen and (max-width: 1024px) { .fslide__body { align-content: start; gap: 1.75rem; } }
 
 /* ---------- Reel video overlay ---------- */
 .video { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; background: rgb(6 10 8 / 0.93); padding: 1rem; }
