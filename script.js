@@ -174,19 +174,24 @@
   var roomMQ = window.matchMedia('screen and (min-width: 1025px)');
   function sizePhones() {
     var vh = window.innerHeight - barH();
+    var phones = $$('.fslide__phone .reel');
+    if (!roomMQ.matches) {
+      phones.forEach(function (ph) { ph.style.zoom = ''; ph.style.setProperty('--z', ''); });
+      return;
+    }
+    // one size for all four phones: the largest that fits the tightest slide
+    var best = 1.6;
     $$('.fslide').forEach(function (sl) {
       var ph = $('.fslide__phone .reel', sl);
       if (!ph) return;
-      if (!roomMQ.matches) { ph.style.removeProperty('zoom'); return; }
       ph.style.zoom = 1;
       var head = $('.slide__head', sl).getBoundingClientRect().height;
-      var body = $('.fslide__body', sl).getBoundingClientRect().height;
       var cs = getComputedStyle(sl);
       var room = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 16;
-      var want = Math.min(body, room) - head - 24;   // phone column as tall as the right column
-      var z = Math.max(1.2, Math.min(1.6, want / ph.getBoundingClientRect().height));
-      ph.style.zoom = z.toFixed(3);
+      best = Math.min(best, (room - head - 40) / ph.getBoundingClientRect().height);
     });
+    var z = Math.max(1, best);
+    phones.forEach(function (ph) { ph.style.zoom = z.toFixed(3); ph.style.setProperty('--z', z.toFixed(3)); });
   }
   sizePhones();
   window.addEventListener('resize', sizePhones);

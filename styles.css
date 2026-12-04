@@ -1783,3 +1783,22 @@ body { padding-top: var(--bar); }
 
 /* Format slides: one stat-rule style on all four */
 .fslide .stats > div { border-top: 2px solid var(--green); padding-top: var(--s-2); padding-bottom: var(--s-2); }
+
+/* ---------- Format-slide phones: identical layout, real thumbnails (the cover phones are not touched) ---------- */
+.reel--solo { --z: 1.3; }
+.reel--solo .reel__face--front { position: absolute; inset: 0; display: block; }
+.reel--solo .reel__frame { position: absolute; left: 0; right: 0; top: 0; height: 44%; flex: none; overflow: hidden; border-radius: inherit; }
+.reel--solo .reel__frame .reel__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.reel--solo .reel__caption {
+  position: absolute; left: 0; right: 0; bottom: calc(16px / var(--z) + 2.4rem); top: auto; min-height: calc(56% - 16px / var(--z) - 2.4rem);
+  padding: 0.8rem 0.85rem 0; overflow: visible; background: var(--screen); color: var(--screen-ink); z-index: 1;
+}
+.reel--solo .reel__name { min-height: 2.1em; font-family: var(--font-head); font-weight: 560; letter-spacing: -0.02em; line-height: 1.05; }
+.reel--solo .reel__ctrls { position: absolute; margin: 0; left: 0.85rem; right: 0.85rem; bottom: calc(16px / var(--z)); z-index: 2; }
+.reel--solo .reel__btn--play { width: 100%; min-height: 2rem; }
+@media screen and (max-width: 1024px) { .reel--solo { --z: 1.1; } }
+@media print { .reel--solo { --z: 1.2; } }
+@media print {
+  .reel--solo .reel__face--front { position: relative; inset: auto; display: block; aspect-ratio: 9 / 18.5; }
+  .reel--solo .reel__frame { border-radius: 0; }
+}
