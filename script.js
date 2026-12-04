@@ -41,6 +41,13 @@
   totEl.textContent = pad(total - 1);   // the cover is unnumbered: 01 / 12 to 12 / 12
 
   var current = -1;
+  var inProcess = false;   // the "My process" section is not a numbered slide: the counter stays at 12 / 12
+  function applyGroups() {
+    var g = inProcess ? 8 : GROUP_OF[Math.max(current, 0)];
+    groupLinks.forEach(function (a) {
+      if (+a.dataset.group === g) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
   function setCurrent(idx) {
     if (idx === current) return;
     current = idx;
@@ -49,9 +56,7 @@
     menuLinks.forEach(function (a, i) {
       if (i === idx - 1) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-    groupLinks.forEach(function (a) {
-      if (+a.dataset.group === GROUP_OF[idx]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
+    applyGroups();
     bar.style.transform = 'scaleX(' + (idx / (total - 1)) + ')';
   }
   if ('IntersectionObserver' in window) {
@@ -63,6 +68,13 @@
     slides.forEach(function (s) { currentIO.observe(s); });
   }
   setCurrent(0);
+  var procSec = $('#my-process');
+  if (procSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inProcess = entries[entries.length - 1].isIntersecting;
+      applyGroups();
+    }, { rootMargin: '-40% 0px -59% 0px', threshold: 0 }).observe(procSec);
+  }
 
   var lastTarget = 0, lastNav = 0;
   function goTo(i) {
@@ -84,6 +96,15 @@
     if (!a) return;
     var id = a.getAttribute('href').slice(1);
     var idx = slides.findIndex(function (s) { return s.id === id; });
+    if (id === 'my-process' && procSec) {
+      e.preventDefault();
+      closeMenu(false);
+      lastTarget = total - 1; lastNav = Date.now();
+      procSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      procSec.focus({ preventScroll: true });
+      if (history.replaceState) history.replaceState(null, '', '#my-process');
+      return;
+    }
     if (idx < 0) return;
     e.preventDefault();
     closeMenu(false);
@@ -138,7 +159,7 @@
     var k = e.key, isNext = NEXT_KEYS.indexOf(k) > -1, isPrev = PREV_KEYS.indexOf(k) > -1;
     if (!isNext && !isPrev && k !== 'Home' && k !== 'End') return;
     if (e.shiftKey || printState) return;
-    if (proc && !proc.hidden) return;
+    if (zoomEl && !zoomEl.hidden) return;
     if (vid && !vid.hidden) return;
     if (ownsArrows(e.target)) return;
     if (!menu.hidden) return;
@@ -298,6 +319,27 @@
         else if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
+    });
+  }
+
+  /* Notes photo: click opens it full size in an overlay that fits the window */
+  var zoomEl = $('#photo-zoom');
+  var zoomOpen = $('[data-photo-open]');
+  var zoomClose = zoomEl ? $('[data-zoom-close]', zoomEl) : null;
+  function openZoom() { zoomEl.hidden = false; lockPage(true); zoomClose.focus(); }
+  function closeZoom() {
+    if (zoomEl.hidden) return;
+    zoomEl.hidden = true; lockPage(false);
+    zoomOpen.focus({ preventScroll: true });
+  }
+  if (zoomEl && zoomOpen) {
+    zoomOpen.addEventListener('click', openZoom);
+    zoomClose.addEventListener('click', closeZoom);
+    zoomEl.addEventListener('click', function (e) { if (!zoomClose.contains(e.target)) closeZoom(); });
+    document.addEventListener('keydown', function (e) {
+      if (zoomEl.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeZoom(); }
+      else if (e.key === 'Tab') { e.preventDefault(); zoomClose.focus(); }
     });
   }
 
@@ -591,62 +633,6 @@
     openAllBtn.addEventListener('click', function () {
       var open = openAllBtn.getAttribute('aria-pressed') !== 'true';
       grpBtns.forEach(function (b) { setGrp(b, open); });
-    });
-  }
-
-  /* ------------------------------------------------------------------
-     "My process": full-screen panel over the cover (not a numbered slide)
-     ------------------------------------------------------------------ */
-  var proc = $('#process');
-  var procOpenBtn = $('[data-process-open]');
-  var procCloseBtn = $('[data-process-close]');
-  var photoBtn = proc ? $('.note-photo__btn', proc) : null;
-  var photoFig = proc ? $('.note-photo', proc) : null;
-  var procGo = proc ? $('[data-process-go]', proc) : null;
-  function setZoom(on) {
-    photoFig.classList.toggle('is-zoomed', on);
-    photoBtn.setAttribute('aria-pressed', String(on));
-    photoBtn.setAttribute('aria-label', on ? 'Shrink the notes photo' : 'Zoom the notes photo to full size');
-    var hintEl = $('[data-photo-hint]', proc);
-    if (hintEl) hintEl.textContent = on ? 'Click to shrink' : 'Click to zoom';
-    if (!on) $('.process__scroll', proc).scrollTop = 0;
-  }
-  function lockPage(on) {
-    root.style.overflow = on ? 'hidden' : '';
-    document.body.style.overflow = on ? 'hidden' : '';
-    $('main').inert = on;
-    topbar.inert = on;
-  }
-  function openProcess() {
-    proc.hidden = false;
-    if (!reduce) { proc.classList.add('is-opening'); setTimeout(function () { proc.classList.remove('is-opening'); }, 400); }
-    lockPage(true);
-    procOpenBtn.setAttribute('aria-expanded', 'true');
-    procCloseBtn.focus();
-  }
-  function closeProcess(returnFocus) {
-    if (proc.hidden) return;
-    proc.hidden = true;
-    setZoom(false);
-    lockPage(false);
-    procOpenBtn.setAttribute('aria-expanded', 'false');
-    if (returnFocus) procOpenBtn.focus({ preventScroll: true });
-  }
-  if (proc && procOpenBtn) {
-    procOpenBtn.addEventListener('click', openProcess);
-    procCloseBtn.addEventListener('click', function () { closeProcess(true); });
-    photoBtn.addEventListener('click', function () { setZoom(!photoFig.classList.contains('is-zoomed')); });
-    procGo.addEventListener('click', function () { closeProcess(false); });   // the link itself then moves to slide 01
-    document.addEventListener('keydown', function (e) {
-      if (proc.hidden) return;
-      if (e.key === 'Escape') { e.preventDefault(); closeProcess(true); return; }
-      if (e.key === 'Tab') {
-        var f = [procCloseBtn, photoBtn, procGo];
-        var i = f.indexOf(document.activeElement);
-        if (i < 0) { e.preventDefault(); f[0].focus(); }
-        else if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
-        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-      }
     });
   }
 

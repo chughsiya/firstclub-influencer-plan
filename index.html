@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204l">
+<link rel="stylesheet" href="styles.css?v=20261204m">
 <script>setTimeout(function(){var r=document.documentElement;if(!r.classList.contains("js-ok"))r.classList.remove("js");},2500);</script>
 </head>
 <body>
@@ -21,6 +21,7 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -63,6 +64,7 @@
       <li><a href="#who-makes-what" data-group="5">Creators</a></li>
       <li><a href="#weeks" data-group="6">Timeline</a></li>
       <li><a href="#success" data-group="7">Outcomes</a></li>
+      <li><a href="#my-process" data-group="8">My process</a></li>
     </ul>
   </nav>
   <div class="topbar__actions">
@@ -85,6 +87,7 @@
       <li><a href="#weeks"><span>10</span>The month, week by week</a></li>
       <li><a href="#manage"><span>11</span>Brief, manage, amplify</a></li>
       <li><a href="#success"><span>12</span>What success looks like</a></li>
+      <li><a href="#my-process"><span aria-hidden="true">+</span>My process</a></li>
     </ol>
   </div>
 </header>
@@ -98,16 +101,9 @@
   </div>
 </div>
 
-<div class="process" id="process" role="dialog" aria-modal="true" aria-label="My process" hidden>
-  <button type="button" class="process__close" data-process-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button>
-  <div class="process__scroll">
-    <figure class="note-photo">
-      <span class="note-photo__tape" aria-hidden="true"></span>
-      <button type="button" class="note-photo__btn" aria-pressed="false" aria-label="Zoom the notes photo to full size"><img src="assets/process-notes.jpg" alt="Handwritten notes listing the format ideas for this assignment." width="1394" height="2164"></button>
-    </figure>
-    <p class="note-photo__hint" data-photo-hint>Click to zoom</p>
-    <a class="btn btn--primary" href="#context" data-process-go>View proposal</a>
-  </div>
+<div class="zoom" id="photo-zoom" role="dialog" aria-modal="true" aria-label="Notes photo, full size" hidden>
+  <button type="button" class="video__close" data-zoom-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button>
+  <img src="assets/process-notes.jpg" alt="Handwritten notes listing the format ideas for this assignment." width="1394" height="2164">
 </div>
 
 <main id="deck">
@@ -122,7 +118,7 @@
       <p class="cover__by reveal">By <a class="byline" href="https://www.linkedin.com/in/siya-chugh-056a25211/" target="_blank" rel="noopener noreferrer">Siya Chugh<span class="sr-only"> (LinkedIn, opens in a new tab)</span></a> · December 2026</p>
       <div class="cover__cta reveal">
         <a class="btn btn--primary" href="#context">View proposal</a>
-        <button class="btn btn--ghost" type="button" data-process-open aria-haspopup="dialog" aria-expanded="false" aria-controls="process"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>My process</button>
+        <a class="btn btn--ghost" href="#my-process"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>My process</a>
       </div>
     </div>
 
@@ -1225,8 +1221,41 @@
   </div>
 </section>
 
+<!-- ============ MY PROCESS (not a numbered slide) ============ -->
+<section class="process-sec" id="my-process" aria-labelledby="process-title" tabindex="-1">
+  <div class="process-sec__inner">
+    <h2 id="process-title" class="process-sec__title">My process</h2>
+    <div class="process-sec__grid">
+      <div class="process-sec__photo">
+        <figure class="note-photo">
+          <span class="note-photo__tape" aria-hidden="true"></span>
+          <button type="button" class="note-photo__btn" data-photo-open aria-haspopup="dialog" aria-label="Zoom the notes photo"><img src="assets/process-notes.jpg" alt="Handwritten notes listing the format ideas for this assignment." width="1394" height="2164"></button>
+        </figure>
+        <p class="note-photo__hint">Click to zoom</p>
+      </div>
+      <div class="process-sec__ideas">
+        <h3 class="ideas__title">Seven ideas, four made it</h3>
+        <ul class="ideas">
+          <li class="idea idea--kept"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-tick"/></svg></span><span class="idea__text"><span class="sr-only">Kept: </span>Recipes with FirstClub ingredients<span class="idea__to"> → became Cart to Counter</span></span></li>
+          <li class="idea idea--kept"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-tick"/></svg></span><span class="idea__text"><span class="sr-only">Kept: </span>A creator reads an ingredient and talks about it<span class="idea__to"> → became Safe or Banned?</span></span></li>
+          <li class="idea idea--kept"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-tick"/></svg></span><span class="idea__text"><span class="sr-only">Kept: </span>A household swaps one item a week<span class="idea__to"> → became The Switch</span></span></li>
+          <li class="idea idea--kept"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-tick"/></svg></span><span class="idea__text"><span class="sr-only">Kept: </span>Inside a clubhouse: what was rejected and why<span class="idea__to"> → became Made the Cut</span></span></li>
+          <li class="idea idea--dropped"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-close"/></svg></span><span class="idea__text"><span class="sr-only">Dropped: </span>A blind taste test<span class="idea__to"> → dropped</span></span></li>
+          <li class="idea idea--dropped"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-close"/></svg></span><span class="idea__text"><span class="sr-only">Dropped: </span>A creator audits a real pantry or bathroom shelf<span class="idea__to"> → dropped</span></span></li>
+          <li class="idea idea--dropped"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-close"/></svg></span><span class="idea__text"><span class="sr-only">Dropped: </span>A creator’s 8-item cart sold in the app<span class="idea__to"> → dropped</span></span></li>
+          <li class="idea idea--dropped"><span class="idea__mark" aria-hidden="true"><svg class="icon"><use href="#i-close"/></svg></span><span class="idea__text"><span class="sr-only">Dropped: </span>A creator visits a seasonal product farm<span class="idea__to"> → dropped</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="process-sec__foot">
+    <p class="process-sec__built">Built with: a notebook, Google Docs, Claude, Claude Code and GitHub Pages.</p>
+    <p class="process-sec__top"><a class="btn btn--ghost" href="#cover">Back to top</a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<script src="script.js?v=20261204l"></script>
+<script src="script.js?v=20261204m"></script>
 </body>
 </html>
