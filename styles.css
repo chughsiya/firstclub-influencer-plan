@@ -1824,3 +1824,12 @@ body { padding-top: var(--bar); }
   .reel-nav__label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); }
 }
 @media print { .reel-nav { display: none !important; } }
+
+/* ---------- A visible break between slides on screen, like the gap between PDF pages ---------- */
+@media screen {
+  main#deck { background: var(--green); }
+  main#deck > section + section { margin-top: 1.5rem; }
+  main#deck > .appendix { display: none; }
+}
+@media screen and (max-width: 767px) { main#deck > section + section { margin-top: 1rem; } }
+@media print { main#deck { background: none; } main#deck > section + section { margin-top: 0; } }
