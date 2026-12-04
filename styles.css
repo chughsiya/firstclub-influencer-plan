@@ -1789,3 +1789,13 @@ body { padding-top: var(--bar); }
 .note-photo__btn { width: 100%; }
 .note-photo__tape { transform: translateX(-50%) rotate(-3deg); }
 .note-photo__hint { margin: calc(var(--s-3) * -1) 0 0; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); max-width: none; text-align: center; }
+
+/* Process panel: fitted view (no scroll), zoom to screen width (vertical scroll only) */
+.process__scroll { overflow: hidden; gap: 0.75rem; padding: 3.75rem 2% 0.75rem; justify-content: center; }
+.process__scroll:has(.is-zoomed) { overflow-x: hidden; overflow-y: auto; justify-content: flex-start; gap: 1rem; padding-bottom: 2rem; }
+.note-photo { width: auto; max-width: 92%; margin-top: 0.6rem; }
+.note-photo img { width: min(calc((100vh - 12.6rem) * 0.6442), calc(92vw - 24px)); height: auto; }
+@supports (height: 100dvh) { .note-photo img { width: min(calc((100dvh - 12.6rem) * 0.6442), calc(92vw - 24px)); } }
+.note-photo.is-zoomed { width: 100%; max-width: 1418px; }
+.note-photo.is-zoomed img { width: 100%; max-width: 100%; }
+.note-photo__hint { margin: 0; }
