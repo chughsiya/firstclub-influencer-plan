@@ -138,6 +138,7 @@
     var k = e.key, isNext = NEXT_KEYS.indexOf(k) > -1, isPrev = PREV_KEYS.indexOf(k) > -1;
     if (!isNext && !isPrev && k !== 'Home' && k !== 'End') return;
     if (e.shiftKey || printState) return;
+    if (proc && !proc.hidden) return;
     if (ownsArrows(e.target)) return;
     if (!menu.hidden) return;
     e.preventDefault();
@@ -560,6 +561,60 @@
     openAllBtn.addEventListener('click', function () {
       var open = openAllBtn.getAttribute('aria-pressed') !== 'true';
       grpBtns.forEach(function (b) { setGrp(b, open); });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     "My process": full-screen panel over the cover (not a numbered slide)
+     ------------------------------------------------------------------ */
+  var proc = $('#process');
+  var procOpenBtn = $('[data-process-open]');
+  var procCloseBtn = $('[data-process-close]');
+  var photoBtn = proc ? $('.note-photo__btn', proc) : null;
+  var photoFig = proc ? $('.note-photo', proc) : null;
+  var procGo = proc ? $('[data-process-go]', proc) : null;
+  function setZoom(on) {
+    photoFig.classList.toggle('is-zoomed', on);
+    photoBtn.setAttribute('aria-pressed', String(on));
+    photoBtn.setAttribute('aria-label', on ? 'Shrink the notes photo' : 'Zoom the notes photo to full size');
+    if (!on) $('.process__scroll', proc).scrollTop = 0;
+  }
+  function lockPage(on) {
+    root.style.overflow = on ? 'hidden' : '';
+    document.body.style.overflow = on ? 'hidden' : '';
+    $('main').inert = on;
+    topbar.inert = on;
+  }
+  function openProcess() {
+    proc.hidden = false;
+    if (!reduce) { proc.classList.add('is-opening'); setTimeout(function () { proc.classList.remove('is-opening'); }, 400); }
+    lockPage(true);
+    procOpenBtn.setAttribute('aria-expanded', 'true');
+    procCloseBtn.focus();
+  }
+  function closeProcess(returnFocus) {
+    if (proc.hidden) return;
+    proc.hidden = true;
+    setZoom(false);
+    lockPage(false);
+    procOpenBtn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) procOpenBtn.focus({ preventScroll: true });
+  }
+  if (proc && procOpenBtn) {
+    procOpenBtn.addEventListener('click', openProcess);
+    procCloseBtn.addEventListener('click', function () { closeProcess(true); });
+    photoBtn.addEventListener('click', function () { setZoom(!photoFig.classList.contains('is-zoomed')); });
+    procGo.addEventListener('click', function () { closeProcess(false); });   // the link itself then moves to slide 01
+    document.addEventListener('keydown', function (e) {
+      if (proc.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeProcess(true); return; }
+      if (e.key === 'Tab') {
+        var f = [procCloseBtn, photoBtn, procGo];
+        var i = f.indexOf(document.activeElement);
+        if (i < 0) { e.preventDefault(); f[0].focus(); }
+        else if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
     });
   }
 
